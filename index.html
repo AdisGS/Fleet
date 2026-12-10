@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pemakaian Mobil</title>
 <meta name="theme-color" content="#1f6feb">
 <link rel="manifest" href="manifest.json">
@@ -13,12 +13,12 @@
 <meta name="apple-mobile-web-app-title" content="Mobil">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
-  :root { --bg:#f4f6fa; --card:#fff; --pri:#1f6feb; --ok:#1a9d55; --warn:#d97706; --err:#d33; --txt:#1b2333; --mut:#6b7587; --bd:#dfe4ec; }
+  :root { --maxw:520px; --bg:#f4f6fa; --card:#fff; --pri:#1f6feb; --ok:#1a9d55; --warn:#d97706; --err:#d33; --txt:#1b2333; --mut:#6b7587; --bd:#dfe4ec; }
   *, *::before, *::after { box-sizing:border-box; }
   html, body { margin:0; padding:0; width:100%; max-width:100%; overflow-x:hidden; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--txt); -webkit-text-size-adjust:100%; }
   img, canvas { max-width:100%; }
 
-  header { background:var(--pri); color:#fff; padding:12px 14px; display:flex; justify-content:space-between; align-items:center; gap:8px; width:100%; }
+  header { background:var(--pri); color:#fff; padding:12px max(14px, calc((100% - var(--maxw)) / 2 + 12px)); display:flex; justify-content:space-between; align-items:center; gap:8px; width:100%; }
   header h1 { font-size:16px; margin:0; line-height:1.2; word-break:break-word; }
   header small { font-size:11px; opacity:.85; display:block; }
   .brand { display:flex; align-items:center; gap:10px; min-width:0; flex:1; }
@@ -29,7 +29,7 @@
   .loginBrand h2 { margin:8px 0 0; font-size:18px; word-break:break-word; }
   header button { background:transparent; border:1px solid #fff8; color:#fff; border-radius:8px; padding:6px 10px; font-size:13px; cursor:pointer; flex-shrink:0; }
 
-  main { width:100%; max-width:520px; margin:0 auto; padding:12px; }
+  main { width:100%; max-width:var(--maxw); margin:0 auto; padding:12px; }
   .card { background:var(--card); border:1px solid var(--bd); border-radius:14px; padding:14px; margin-bottom:12px; width:100%; overflow:hidden; }
   h2 { font-size:16px; margin:0 0 10px; line-height:1.3; }
   label { display:block; font-size:13px; color:var(--mut); margin:10px 0 4px; }
@@ -128,7 +128,7 @@
   .act button { padding:5px 9px; font-size:12px; border-radius:7px; border:1px solid var(--bd); background:#fff; cursor:pointer; }
   .act button.del { color:#b91c1c; border-color:#fecaca; background:#fef2f2; }
 
-  .subtabs { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; margin-bottom:12px; width:100%; }
+  .subtabs { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; margin-bottom:12px; width:100%; }
   .subtabs button { padding:9px 4px; border-radius:10px; border:1px solid var(--bd); background:#fff; font-weight:600; font-size:12.5px; color:var(--mut); cursor:pointer; text-align:center; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .subtabs button.on { background:var(--pri); color:#fff; border-color:var(--pri); }
 
@@ -140,6 +140,66 @@
     .two { grid-template-columns:minmax(0,1fr); }
     #nav button { font-size:11px; }
   }
+
+  /* ===== Kelompok mobil (Operasional / Direksi) ===== */
+  .chip { padding:7px 12px; border-radius:20px; border:1px solid var(--bd); background:#fff; font-size:13px; font-weight:600; color:var(--mut); cursor:pointer; }
+  .chip.on { background:var(--pri); border-color:var(--pri); color:#fff; }
+  .grp { font-size:13px; font-weight:700; color:var(--txt); margin:14px 0 6px; display:flex; align-items:center; gap:8px; }
+  .grp:first-child { margin-top:2px; }
+  .grp .n { font-weight:600; font-size:11.5px; color:var(--mut); }
+  .cars { display:grid; gap:8px; grid-template-columns:minmax(0,1fr); }
+  .tipe { display:inline-block; padding:1px 8px; border-radius:20px; font-size:11px; font-weight:700; background:#eef1f6; color:#44506a; white-space:nowrap; }
+  .tipe.dir { background:#efe7fb; color:#4b2a86; }
+
+  /* ===== Form BBM & riwayat harga ===== */
+  .bbminfo { font-size:12.5px; color:var(--mut); line-height:1.45; margin-top:6px; padding:8px 10px; background:#f4f8ff; border:1px solid #d7e4fb; border-radius:10px; }
+  .bbminfo b { color:var(--txt); }
+  .bbminfo.warnx { background:#fff7e6; border-color:#efc98a; color:#633806; }
+  .hrow { display:grid; grid-template-columns:minmax(0,1fr) 130px; gap:10px; align-items:center; padding:9px 0; border-bottom:1px solid var(--bd); font-size:14px; }
+  .hrow:last-child { border-bottom:0; }
+  .hrow input { padding:9px; }
+  .hist { max-height:420px; overflow-y:auto; }
+  #bBbmWrap .two { grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); }
+
+  /* ===== Responsif: tablet & desktop ===== */
+  #vLogin { max-width:440px; margin:20px auto 12px; }
+  @media (min-width:768px) {
+    :root { --maxw:940px; }
+    main { padding:18px 16px 40px; }
+    #nav { padding-inline:max(0px, calc((100% - var(--maxw)) / 2 + 4px)); }
+    #nav button { font-size:14px; padding:14px 6px; }
+    #nav button:hover { background:#f3f6fb; }
+    .card { padding:18px; border-radius:16px; }
+    h2 { font-size:17px; }
+    .cars { grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); }
+    .kpis { grid-template-columns:repeat(4, minmax(0,1fr)); }
+    .kpi b { font-size:19px; }
+    .subtabs { max-width:640px; }
+    .car:hover { border-color:#9db9ee; }
+    .bars .lb { width:96px; } .bars .vl { width:88px; }
+    #syncbar { left:50%; right:auto; transform:translateX(-50%); width:min(var(--maxw), 100%); border-radius:12px 12px 0 0; border:1px solid var(--bd); border-bottom:0; }
+  }
+  @media (min-width:1100px) { :root { --maxw:1180px; } }
+  @media (min-width:900px) {
+    /* halaman 2 kolom */
+    #vStart:not(.hide), #vTrip:not(.hide), #vService:not(.hide), #vDash:not(.hide), #vRep:not(.hide) {
+      display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; align-items:start; }
+    #vStart > .card, #vTrip > .card, #vService > .card, #vDash > .card, #vRep > .card, #vDash > .kpis { margin-bottom:0; }
+    #vStart > .card:first-child, #vDash > .full, #vDash > .kpis { grid-column:1 / -1; }
+    #vTrip > .card:first-child { grid-column:1; grid-row:1 / span 3; position:sticky; top:12px; }
+    #vTrip > .card:not(:first-child) { grid-column:2; }
+    #vRep > .card:first-child { grid-column:1; grid-row:1; }
+    #vRep > .card:last-child { grid-column:2; grid-row:1; }
+    #vRep > #cRepOut { grid-column:1 / -1; grid-row:2; }
+    /* Data master: form kiri, daftar kanan */
+    #mPaneMobil:not(.hide), #mPaneUser:not(.hide), #mPaneBbm:not(.hide) {
+      display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:14px; align-items:start; }
+    #mPaneMobil > .card, #mPaneUser > .card, #mPaneBbm > .card { margin-bottom:0; }
+    #mPaneMobil > .card:first-child, #mPaneUser > .card:first-child, #mPaneBbm > .card:first-child { position:sticky; top:12px; }
+    #mPaneBrand > .card { max-width:640px; }
+  }
+  @media (min-width:1280px) { .cars { grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); } }
+  @media (max-width:420px) { .subtabs button { font-size:11.5px; padding:9px 2px; } .hrow { grid-template-columns:minmax(0,1fr) 110px; } }
 </style>
 </head>
 <body>
@@ -174,7 +234,8 @@
   <section id="vStart" class="hide">
     <div class="card">
       <h2>1. Pilih mobil tersedia</h2>
-      <div id="cars" class="cars"></div>
+      <div id="carTabs" class="chips"></div>
+      <div id="cars"></div>
       <p id="noCar" class="muted hide">Tidak ada mobil tersedia saat ini.</p>
       <button class="ghost btn" style="margin-top:10px" onclick="loadInit()">↻ Segarkan</button>
     </div>
@@ -227,11 +288,17 @@
       <h2>Biaya perjalanan</h2>
       <p class="muted">Tambahkan pembelian bensin / tol. Boleh lebih dari satu.</p>
       <div id="costList"></div>
-      <div class="two">
-        <div><label>Jenis</label>
-          <select id="bJenis"><option>Bensin</option><option>Tol</option><option>Parkir</option><option>Lainnya</option></select></div>
-        <div><label>Jumlah (Rp)</label><input id="bJumlah" type="number" inputmode="numeric"></div>
+      <label>Jenis biaya</label>
+      <select id="bJenis" onchange="onBiayaJenis()"><option>Bensin</option><option>Tol</option><option>Parkir</option><option>Lainnya</option></select>
+      <div id="bBbmWrap">
+        <div class="two">
+          <div><label>Jenis BBM</label><select id="bBbm" onchange="onBbmChange()"></select></div>
+          <div><label>Liter</label><input id="bLiter" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00" oninput="onLiterInput()"></div>
+        </div>
+        <div class="bbminfo" id="bBbmInfo"></div>
       </div>
+      <label>Jumlah (Rp) <span class="muted" id="bJumlahHint"></span></label>
+      <input id="bJumlah" type="number" inputmode="numeric" oninput="onNominalInput()">
       <label>Keterangan (opsional)</label><input id="bKet" placeholder="SPBU / gerbang tol">
       <label>Foto struk (opsional)</label>
       <div class="photo" id="pStruk"><span class="pick" onclick="this.nextElementSibling.click()">📷 Foto struk</span><input type="file" accept="image/*" capture="environment"><img class="hide"></div>
@@ -263,6 +330,7 @@
   <section id="vMaster" class="hide">
     <div class="subtabs">
       <button id="stMobil" class="on" onclick="switchMasterTab('mobil')">🚗 Mobil</button>
+      <button id="stBbm" onclick="switchMasterTab('bbm')">⛽ Harga BBM</button>
       <button id="stUser" onclick="switchMasterTab('user')">👤 User</button>
       <button id="stBrand" onclick="switchMasterTab('brand')">🏢 Perusahaan</button>
     </div>
@@ -276,13 +344,35 @@
           <div><label>Plat Nomor</label><input id="mPlat" placeholder="B 1234 ABC" autocapitalize="characters"></div>
           <div><label>KM Terakhir</label><input id="mKm" type="number" inputmode="numeric" placeholder="0"></div>
         </div>
-        <label>Nama / Tipe Mobil</label><input id="mNama" placeholder="Contoh: Toyota Avanza Putih">
+        <label>Nama / Model Mobil</label><input id="mNama" placeholder="Contoh: Toyota Avanza Putih">
+        <label>Tipe Mobil</label>
+        <select id="mTipe"><option value="Operasional">Operasional</option><option value="Direksi">Direksi</option></select>
         <button class="btn" id="btnSaveMobil" onclick="doSaveMobil()">＋ Simpan Mobil</button>
         <button class="btn ghost hide" id="btnCancelMobil" onclick="resetMobilForm()">Batal Edit</button>
       </div>
       <div class="card">
         <h2>Daftar Mobil (<span id="cntMobil">0</span>)</h2>
         <div id="listMobil"></div>
+      </div>
+    </div>
+
+    <!-- SUB-TAB HARGA BBM -->
+    <div id="mPaneBbm" class="hide">
+      <div class="card">
+        <h2>Harga BBM per liter</h2>
+        <p class="muted">Isi hanya jenis BBM yang harganya berubah, yang kosong tidak diubah. Harga lama tersimpan di riwayat dan transaksi sebelumnya tidak ikut berubah.</p>
+        <label>Berlaku mulai</label>
+        <input id="hBerlaku" type="datetime-local">
+        <div id="hRows" style="margin-top:6px"></div>
+        <label>Keterangan (opsional)</label>
+        <input id="hKet" placeholder="Contoh: Penyesuaian harga Pertamina Desember">
+        <button class="btn" onclick="doSaveBbm()">✔ Simpan Harga</button>
+      </div>
+      <div class="card">
+        <h2>Riwayat perubahan harga</h2>
+        <label style="margin-top:0">Tampilkan jenis</label>
+        <select id="hFilter" onchange="renderBbmHistory()"></select>
+        <div id="hHist" class="hist" style="margin-top:8px"></div>
       </div>
     </div>
 
@@ -301,6 +391,7 @@
             <select id="uRole">
               <option value="supir">Supir</option>
               <option value="admin">Admin Kendaraan</option>
+              <option value="superadmin" id="optSuper">Super Admin</option>
             </select>
           </div>
         </div>
@@ -340,6 +431,11 @@
 
         <button class="btn" onclick="doSaveBranding()">✔ Simpan Nama &amp; Logo</button>
         <button class="btn danger hide" id="btnDelLogo" onclick="doRemoveLogo()">🗑 Hapus Logo Terpasang</button>
+      </div>
+      <div class="card">
+        <h2>Pemeliharaan sistem</h2>
+        <p class="muted">Jalankan setelah ada pembaruan aplikasi. Hanya menambah sheet/kolom yang kurang dan mengisi tipe mobil lama, tanpa mengubah atau menghapus data.</p>
+        <button class="btn ghost" onclick="doMigrasi()">🔧 Sinkronkan struktur database</button>
       </div>
     </div>
   </section>
@@ -389,7 +485,7 @@
 
   <!-- DASHBOARD (admin kendaraan) -->
   <section id="vDash" class="hide">
-    <div class="card" id="cLive">
+    <div class="card full" id="cLive">
       <h2><span class="dot off" id="liveDot"></span>Status live</h2>
       <p class="muted" id="liveTs" style="margin:0 0 8px">Memuat…</p>
       <div id="liveCounts" class="chips"></div>
@@ -397,7 +493,7 @@
       <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="liveAuto" checked style="width:auto"> Perbarui otomatis (30 detik)</label>
       <button class="btn ghost" style="margin-top:8px" onclick="loadLive(true)">↻ Segarkan sekarang</button>
     </div>
-    <div class="card">
+    <div class="card full">
       <label style="margin-top:0">Periode</label>
       <select id="dPeriode" onchange="loadDash()">
         <option value="bulan_ini">Bulan ini</option>
@@ -480,11 +576,19 @@
 var TOKEN = localStorage.getItem('trip_token') || '';
 var NAMA = localStorage.getItem('trip_nama') || '';
 var START_ID = null, syncing = false;
-var cars = [], selCar = null, trip = null;
+var cars = [], selCar = null, trip = null, carFilter = 'semua';
+var MYROLE = localStorage.getItem('trip_role') || '';
+function isAdminRole(r){ return r === 'admin' || r === 'superadmin'; }
+var BBM_DEFAULT = [
+  {jenis:'Pertalite', label:'Pertalite (RON 90)'}, {jenis:'Pertamax', label:'Pertamax (RON 92)'},
+  {jenis:'Pertamax Green 95', label:'Pertamax Green 95 (RON 95)'}, {jenis:'Pertamax Turbo', label:'Pertamax Turbo (RON 98)'},
+  {jenis:'Solar', label:'Solar'}, {jenis:'Dexlite', label:'Dexlite'}, {jenis:'Pertamina Dex', label:'Pertamina Dex'}
+].map(function(b){ b.harga = 0; b.berlaku = ''; return b; });
+var bbmList = BBM_DEFAULT.slice();
 var photos = {};
 
 /* ====== PENGATURAN: isi dengan URL deployment Apps Script (berakhiran /exec) ====== */
-var API_URL = 'https://script.google.com/macros/s/AKfycbw7P-SsvC9V6-KvqbM8LCWPCPCHGqJoOe43C7-iQviHsZNep7W1qkawIsodDiQskpeg/exec';
+var API_URL = 'https://script.google.com/macros/s/AKfycbw7P-SsvC9V6-KvqbM8dDiQskpeg/exec';
 
 function api(fn, args, timeoutMs){
   var ctl = ('AbortController' in window) ? new AbortController() : null;
@@ -617,6 +721,7 @@ function saveState(r){
   try {
     localStorage.setItem('trip_state', JSON.stringify({nama:r.nama||NAMA, trip:r.trip, ts:Date.now()}));
     localStorage.setItem('trip_cars', JSON.stringify(r.cars||[]));
+    if(r.bbm && r.bbm.length) localStorage.setItem('trip_bbm', JSON.stringify(r.bbm));
   } catch(e){}
 }
 
@@ -625,9 +730,11 @@ function useLocal(){
   try { st=JSON.parse(localStorage.getItem('trip_state')||'null'); } catch(e){}
   if(!st || (NAMA && st.nama!==NAMA)){ err('Tidak ada koneksi dan belum ada data tersimpan di HP.'); return; }
   trip=st.trip;
+  loadBbmLocal();
   if(trip){ renderTrip(); show('vTrip'); }
   else {
     try { cars=JSON.parse(localStorage.getItem('trip_cars')||'[]'); } catch(e){ cars=[]; }
+    loadBbmLocal();
     renderCars(); show('vStart');
   }
 }
@@ -635,7 +742,7 @@ function useLocal(){
 function describeOp(o){
   var d=o.data||{};
   if(o.type==='stop') return 'Stop perjalanan';
-  if(o.type==='cost') return 'Biaya '+(d.jenis||'')+' '+rp(d.jumlah);
+  if(o.type==='cost') return 'Biaya '+(d.jenis||'')+(d.jenisBbm?' '+d.jenisBbm+(d.liter?' '+d.liter+' L':''):'')+' '+rp(d.jumlah);
   if(o.type==='lanjut') return 'Perjalanan ke '+(d.tujuan||'-');
   if(o.type==='finish') return 'Selesai trip';
   return o.type;
@@ -672,7 +779,7 @@ async function quietRefresh(){
   api('getInit',[TOKEN]).then(function(r){
     qAll().then(function(all){
       if(all.some(function(o){ return o.status==='pending' && o.user===NAMA; })) return;
-      trip=r.trip; cars=r.cars; isAdmin=(r.role==='admin'); saveState(r);
+      trip=r.trip; cars=r.cars; MYROLE=r.role||''; isAdmin=isAdminRole(r.role); saveState(r); if(r.bbm && r.bbm.length) setBbm(r.bbm);
       $('banner').classList.toggle('hide', !r.darurat);
       var onTrip=!$('vTrip').classList.contains('hide');
       if(trip && onTrip) renderTrip();
@@ -748,10 +855,10 @@ setupPhoto('pBrandLogo', 260, false);
 /* ---------- login ---------- */
 function doLogin(){
   call('login',[$('lUser').value, $('lPin').value], function(r){
-    TOKEN=r.token; NAMA=r.nama; localStorage.setItem('trip_token',TOKEN); localStorage.setItem('trip_nama',NAMA); loadInit();
+    TOKEN=r.token; NAMA=r.nama; MYROLE=r.role||''; localStorage.setItem('trip_role',MYROLE); localStorage.setItem('trip_token',TOKEN); localStorage.setItem('trip_nama',NAMA); loadInit();
   });
 }
-function logout(){ TOKEN=''; isAdmin=false; localStorage.removeItem('trip_token'); show('vLogin'); }
+function logout(){ TOKEN=''; isAdmin=false; MYROLE=''; localStorage.removeItem('trip_token'); show('vLogin'); }
 
 /* ---------- muat data ---------- */
 function loadInit(){
@@ -763,23 +870,44 @@ function loadInit(){
     if(!navigator.onLine || pend>0){ useLocal(); return; }
     call('getInit',[TOKEN], function(r){
       NAMA=r.nama; localStorage.setItem('trip_nama',NAMA); saveState(r);
-      trip=r.trip; cars=r.cars; isAdmin=(r.role==='admin'); setRemindBadge(r.remind||0);
+      trip=r.trip; cars=r.cars; MYROLE=r.role||''; localStorage.setItem('trip_role', MYROLE); isAdmin=isAdminRole(r.role); setRemindBadge(r.remind||0);
+      if(r.bbm && r.bbm.length) setBbm(r.bbm);
       $('banner').classList.toggle('hide', !r.darurat);
       if(trip){ renderTrip(); show('vTrip'); } else { renderCars(); show('vStart'); }
     }, function(m){ if(isNetErr(m)){ useLocal(); return true; } });
   });
 }
 
-function renderCars(){
-  selCar=null;
+function carTipe(c){ return c.tipe || (/^\s*direksi\b/i.test(c.nama||'') ? 'Direksi' : 'Operasional'); }
+function carNama(c){ return carTipe(c)==='Direksi' ? String(c.nama||'').replace(/^\s*direksi\s*[:\-]?\s*/i,'') || c.nama : c.nama; }
+function tipeTag(c){ var t=carTipe(c); return '<span class="tipe'+(t==='Direksi'?' dir':'')+'">'+t+'</span>'; }
+
+function renderCars(){ selCar=null; drawCars(); }
+function setCarFilter(f){ carFilter=f; drawCars(); }
+function drawCars(){
+  var cnt={Operasional:0, Direksi:0};
+  cars.forEach(function(c){ cnt[carTipe(c)]++; });
   $('noCar').classList.toggle('hide', cars.length>0);
-  $('cars').innerHTML = cars.map(function(c,i){
-    return '<div class="car" id="car'+i+'" onclick="pickCar('+i+')"><b>'+esc(c.plat)+'</b><span>'+esc(c.nama)+' · KM terakhir '+c.km.toLocaleString('id-ID')+'</span></div>';
-  }).join('');
+  $('carTabs').innerHTML = cars.length ? [['semua','Semua ('+cars.length+')'],['Operasional','Operasional ('+cnt.Operasional+')'],['Direksi','Direksi ('+cnt.Direksi+')']].map(function(x){
+    return '<button type="button" class="chip'+(carFilter===x[0]?' on':'')+'" onclick="setCarFilter(\''+x[0]+'\')">'+x[1]+'</button>';
+  }).join('') : '';
+  var html='';
+  ['Operasional','Direksi'].forEach(function(g){
+    if(carFilter!=='semua' && carFilter!==g) return;
+    var items=[];
+    cars.forEach(function(c,i){ if(carTipe(c)===g) items.push({c:c,i:i}); });
+    items.sort(function(a,b){ return String(a.c.plat).localeCompare(String(b.c.plat)); });
+    html += '<div class="grp">'+(g==='Direksi'?'Mobil Direksi':'Mobil Operasional')+' <span class="n">'+items.length+' tersedia</span></div>';
+    html += items.length ? '<div class="cars">'+items.map(function(o){
+      return '<div class="car'+(selCar && selCar.id===o.c.id?' sel':'')+'" data-i="'+o.i+'" onclick="pickCar('+o.i+')"><b>'+esc(o.c.plat)+'</b><span>'+esc(carNama(o.c))+' · KM terakhir '+o.c.km.toLocaleString('id-ID')+'</span></div>';
+    }).join('')+'</div>' : '<p class="muted" style="margin:4px 0">Tidak ada mobil '+g.toLowerCase()+' yang tersedia.</p>';
+  });
+  $('cars').innerHTML = html;
 }
 function pickCar(i){
   selCar=cars[i];
-  cars.forEach(function(_,j){ $('car'+j).classList.toggle('sel', i===j); });
+  var els=document.querySelectorAll('#cars .car');
+  for(var k=0;k<els.length;k++) els[k].classList.toggle('sel', Number(els[k].getAttribute('data-i'))===i);
   $('sKm').value=selCar.km||'';
 }
 
@@ -825,7 +953,8 @@ function renderTrip(){
 function renderCosts(){
   var total=0;
   var h=(trip.costs||[]).map(function(c){ total+=c.jumlah;
-    return '<div class="row"><span>'+esc(c.jenis)+(c.ket?' · '+esc(c.ket):'')+'</span><b>'+rp(c.jumlah)+'</b></div>'; }).join('');
+    var bb = c.jenisBbm ? ' · '+esc(c.jenisBbm)+(c.liter?' '+Number(c.liter).toLocaleString('id-ID')+' L':'') : '';
+    return '<div class="row"><span>'+esc(c.jenis)+bb+(c.ket?' · '+esc(c.ket):'')+'</span><b>'+rp(c.jumlah)+'</b></div>'; }).join('');
   if(h) h+='<div class="row"><b>Total</b><b>'+rp(total)+'</b></div>';
   $('costList').innerHTML=h;
 }
@@ -843,14 +972,87 @@ function doStop(){
   }).catch(function(){});
 }
 
+/* ---------- BBM: harga, liter & nominal saling sinkron ---------- */
+function setBbm(list){
+  if(!list || !list.length) return;
+  bbmList = list; fillBbmSelect();
+}
+function loadBbmLocal(){
+  try { var l=JSON.parse(localStorage.getItem('trip_bbm')||'[]'); if(l.length) setBbm(l); } catch(e){}
+}
+function fillBbmSelect(){
+  var sel=$('bBbm'), keep=sel.value;
+  sel.innerHTML = '<option value="">— Pilih jenis BBM —</option>' + bbmList.map(function(b){
+    return '<option value="'+esc(b.jenis)+'">'+esc(b.label)+(b.harga>0?' — '+rp(b.harga)+'/L':'')+'</option>';
+  }).join('');
+  if(keep) sel.value=keep;
+  updateBbmInfo();
+}
+function curBbm(){ var j=$('bBbm').value; return bbmList.filter(function(b){ return b.jenis===j; })[0] || null; }
+function curHarga(){ var b=curBbm(); return b ? (Number(b.harga)||0) : 0; }
+function r2(n){ return Math.round(n*100)/100; }
+function isBensin(){ return $('bJenis').value==='Bensin'; }
+
+function onBiayaJenis(){
+  $('bBbmWrap').classList.toggle('hide', !isBensin());
+  updateBbmInfo();
+}
+function onBbmChange(){
+  var h=curHarga(), l=parseFloat($('bLiter').value), n=Number($('bJumlah').value);
+  if(h>0){
+    if(l>0) $('bJumlah').value=Math.round(l*h);          // liter sudah diisi -> nominal mengikuti
+    else if(n>0) $('bLiter').value=r2(n/h);              // nominal sudah diisi -> liter mengikuti
+  }
+  updateBbmInfo();
+}
+function onLiterInput(){
+  var h=curHarga(), l=parseFloat($('bLiter').value);
+  if(h>0 && l>0) $('bJumlah').value=Math.round(l*h);
+  updateBbmInfo();
+}
+function onNominalInput(){
+  if(isBensin()){
+    var h=curHarga(), n=Number($('bJumlah').value);
+    if(h>0 && n>0) $('bLiter').value=r2(n/h);
+  }
+  updateBbmInfo();
+}
+function updateBbmInfo(){
+  var box=$('bBbmInfo'), b=curBbm(), h=curHarga();
+  var l=parseFloat($('bLiter').value), n=Number($('bJumlah').value);
+  $('bJumlahHint').textContent = (isBensin() && h>0) ? '(otomatis dari liter × harga, boleh disesuaikan dengan struk)' : '';
+  box.classList.remove('warnx');
+  if(!b){ box.innerHTML='Pilih jenis BBM. Harga per liter akan terisi otomatis.'; return; }
+  if(!(h>0)){
+    box.classList.add('warnx');
+    box.innerHTML='Harga <b>'+esc(b.label)+'</b> belum diinput Admin. Isi liter dan jumlah sesuai struk.';
+    return;
+  }
+  var t='Harga per liter: <b>'+rp(h)+'</b>'+(b.berlaku?' <span class="muted">(berlaku sejak '+esc(String(b.berlaku).slice(0,10))+')</span>':'');
+  if(l>0){
+    var hit=Math.round(l*h);
+    t+='<br>'+l.toLocaleString('id-ID')+' L × '+rp(h)+' = <b>'+rp(hit)+'</b>';
+    if(n>0 && n!==hit){ box.classList.add('warnx'); t+='<br>Selisih dengan jumlah di struk: <b>'+rp(n-hit)+'</b>. Jumlah yang Anda isi yang disimpan, pastikan sesuai struk.'; }
+  }
+  box.innerHTML=t;
+}
+function resetBbmForm(){ $('bLiter').value=''; updateBbmInfo(); }
+
 function doCost(){
   if(!$('bJumlah').value) return err('Isi jumlah biaya.');
   var j=Number($('bJumlah').value);
   if(!(j>0)) return err('Jumlah biaya harus lebih dari 0.');
   var d={biayaId:genId('B'), jenis:$('bJenis').value, jumlah:j, keterangan:$('bKet').value, foto:photos.pStruk||'', waktu:nowWib()};
+  var liter=0;
+  if(isBensin()){
+    if(!$('bBbm').value) return err('Pilih jenis BBM yang diisi.');
+    liter=r2(parseFloat($('bLiter').value));
+    if(!(liter>0)) return err('Isi jumlah liter sesuai struk.');
+    d.jenisBbm=$('bBbm').value; d.liter=liter; d.harga=curHarga();
+  }
   enqueue('cost', trip.id, d).then(function(){
-    trip.costs=(trip.costs||[]).concat([{jenis:d.jenis, jumlah:j, ket:d.keterangan, waktu:d.waktu}]);
-    saveLocal(); $('bJumlah').value=''; $('bKet').value=''; clearPhoto('pStruk'); renderTrip(); syncNow();
+    trip.costs=(trip.costs||[]).concat([{jenis:d.jenis, jumlah:j, ket:d.keterangan, waktu:d.waktu, jenisBbm:d.jenisBbm||'', liter:liter, harga:d.harga||0}]);
+    saveLocal(); $('bJumlah').value=''; $('bKet').value=''; resetBbmForm(); clearPhoto('pStruk'); renderTrip(); syncNow();
   }).catch(function(){});
 }
 
@@ -860,9 +1062,9 @@ function doReturn(){
   if(!kepR) return err('Pilih keperluan perjalanan (isi keterangan jika memilih Lainnya).');
   if(!$('rKm').value) return err('Isi KM.');
   if(!photos.pKmR || !photos.pBbmR) return err('Foto KM dan foto bensin wajib.');
-  if(!confirm('Mulai perjalanan berikutnya? Biaya perjalanan ini akan dikunci.')) return;
   var prev=trip, w=nowWib(), newId=genId('T'), km=Number($('rKm').value);
   if(km<prev.kmAkhir) return err('KM tidak boleh lebih kecil dari KM akhir perjalanan sebelumnya.');
+  if(!confirm('Mulai perjalanan berikutnya? Biaya perjalanan ini akan dikunci.')) return;
   var d={lanjutDari:prev.id, tripId:newId, mobilId:prev.mobilId, tujuan:$('rTujuan').value.trim(), keperluan:kepR, kmAwal:km,
          levelBensin:$('rLevel').value, fotoKm:photos.pKmR, fotoBensin:photos.pBbmR, waktu:w};
   enqueue('lanjut', null, d).then(function(){
@@ -892,11 +1094,14 @@ function loadMaster(){
 
 function switchMasterTab(tab){
   $('stMobil').classList.toggle('on', tab==='mobil');
+  $('stBbm').classList.toggle('on', tab==='bbm');
   $('stUser').classList.toggle('on', tab==='user');
   $('stBrand').classList.toggle('on', tab==='brand');
   $('mPaneMobil').classList.toggle('hide', tab!=='mobil');
+  $('mPaneBbm').classList.toggle('hide', tab!=='bbm');
   $('mPaneUser').classList.toggle('hide', tab!=='user');
   $('mPaneBrand').classList.toggle('hide', tab!=='brand');
+  if(tab==='bbm') loadBbmAdmin();
 }
 
 function renderMaster(){
@@ -905,7 +1110,7 @@ function renderMaster(){
   $('listMobil').innerHTML = masterData.cars.length ? masterData.cars.map(function(c, i){
     var canDel = c.status === 'Tersedia';
     return '<div class="row">'
-      + '<div><b>'+esc(c.plat)+'</b> · '+esc(c.nama)+'<br><span class="muted">KM '+c.km.toLocaleString('id-ID')+'</span></div>'
+      + '<div><b>'+esc(c.plat)+'</b> · '+esc(carNama(c))+' '+tipeTag(c)+'<br><span class="muted">KM '+c.km.toLocaleString('id-ID')+'</span></div>'
       + '<div class="act">'
       + '<span class="st '+(cls[c.status]||'')+'">'+esc(c.status)+'</span>'
       + '<button onclick="editMobil('+i+')">Edit</button>'
@@ -915,17 +1120,20 @@ function renderMaster(){
 
   $('cntUser').textContent = masterData.users.length;
   $('listUser').innerHTML = masterData.users.length ? masterData.users.map(function(u, i){
-    var isAdm = u.role === 'admin';
+    var isAdm = u.role === 'admin' || u.role === 'superadmin';
+    var roleLbl = u.role==='superadmin' ? 'Super Admin' : (isAdm ? 'Admin' : 'Supir');
     var info = ['User: ' + u.username, 'PIN: ' + u.pin];
     if(u.wa) info.push('WA: ' + u.wa);
     return '<div class="row">'
-      + '<div><b>'+esc(u.nama)+'</b> <span class="st '+(isAdm?'svc':'')+'">'+(isAdm?'Admin':'Supir')+'</span><br><span class="muted">'+esc(info.join(' · '))+'</span></div>'
+      + '<div><b>'+esc(u.nama)+'</b> <span class="st '+(isAdm?'svc':'')+'">'+roleLbl+'</span><br><span class="muted">'+esc(info.join(' · '))+'</span></div>'
       + '<div class="act">'
       + '<button onclick="editUser('+i+')">Edit</button>'
       + '<button class="del" onclick="delUser(\''+esc(u.username)+'\',\''+esc(u.nama)+'\')">Hapus</button>'
       + '</div></div>';
   }).join('') : '<p class="muted">Belum ada data user.</p>';
 
+  var hasSuper = masterData.users.some(function(u){ return u.role==='superadmin'; });
+  $('optSuper').disabled = !(MYROLE==='superadmin' || !hasSuper);
   renderBrandForm(masterData.branding);
 }
 
@@ -977,6 +1185,7 @@ function editMobil(i){
   $('mPlat').value = c.plat;
   $('mNama').value = c.nama;
   $('mKm').value = c.km;
+  $('mTipe').value = c.tipe || 'Operasional';
   $('fMobilTitle').textContent = 'Edit Mobil (' + c.plat + ')';
   $('btnSaveMobil').textContent = '✔ Simpan Perubahan';
   $('btnCancelMobil').classList.remove('hide');
@@ -988,6 +1197,7 @@ function resetMobilForm(){
   $('mPlat').value = '';
   $('mNama').value = '';
   $('mKm').value = '';
+  $('mTipe').value = 'Operasional';
   $('fMobilTitle').textContent = 'Tambah Mobil Baru';
   $('btnSaveMobil').textContent = '＋ Simpan Mobil';
   $('btnCancelMobil').classList.add('hide');
@@ -999,7 +1209,8 @@ function doSaveMobil(){
     id: $('mEditId').value,
     plat: $('mPlat').value,
     nama: $('mNama').value,
-    km: $('mKm').value || 0
+    km: $('mKm').value || 0,
+    tipe: $('mTipe').value
   }], function(r){
     masterData = r;
     resetMobilForm();
@@ -1071,6 +1282,63 @@ function delUser(username, nama){
     masterData = r;
     renderMaster();
     okMsg('User ' + nama + ' dihapus.');
+  });
+}
+
+/* ---------- HARGA BBM (admin) ---------- */
+var hargaAdmin = { list: [], history: [] };
+
+function loadBbmAdmin(){
+  $('hBerlaku').value = nowWib().slice(0,16).replace(' ','T');
+  call('getHargaBBM', [TOKEN], function(r){ hargaAdmin = r; renderBbmAdmin(); });
+}
+
+function renderBbmAdmin(){
+  $('hRows').innerHTML = hargaAdmin.list.map(function(b, i){
+    var cur = b.harga > 0
+      ? '<b>'+rp(b.harga)+'</b>/L <span class="muted">sejak '+esc(String(b.berlaku).slice(0,16))+'</span>'
+      : '<span class="muted">Belum diinput</span>';
+    return '<div class="hrow"><div><b>'+esc(b.label)+'</b><br><span class="muted">Saat ini:</span> '+cur+'</div>'
+      + '<input id="hIn'+i+'" type="number" inputmode="numeric" min="0" placeholder="Harga baru"></div>';
+  }).join('');
+  var sel = $('hFilter'), keep = sel.value;
+  sel.innerHTML = '<option value="">Semua jenis</option>' + hargaAdmin.list.map(function(b){
+    return '<option value="'+esc(b.jenis)+'">'+esc(b.label)+'</option>';
+  }).join('');
+  sel.value = keep;
+  renderBbmHistory();
+}
+
+function renderBbmHistory(){
+  var f = $('hFilter').value;
+  var rows = hargaAdmin.history.filter(function(h){ return !f || h.jenis === f; });
+  $('hHist').innerHTML = rows.length ? rows.map(function(h){
+    return '<div class="row"><div><b>'+esc(h.label)+'</b><br><span class="muted">Berlaku '+esc(String(h.berlaku).slice(0,16))
+      + ' · diinput '+esc(h.oleh||'-')+' ('+esc(String(h.waktuInput).slice(0,16))+')'+(h.ket?'<br>'+esc(h.ket):'')+'</span></div>'
+      + '<b>'+rp(h.harga)+'/L</b></div>';
+  }).join('') : '<p class="muted">Belum ada riwayat harga.</p>';
+}
+
+function doSaveBbm(){
+  var items = [];
+  hargaAdmin.list.forEach(function(b, i){
+    var v = $('hIn'+i).value;
+    if(v !== '') items.push({ jenis: b.jenis, harga: v });
+  });
+  if(!items.length) return err('Isi minimal satu harga BBM yang berubah.');
+  var bad = items.filter(function(x){ return !(Number(x.harga) > 0); });
+  if(bad.length) return err('Harga harus berupa angka lebih dari 0.');
+  var bw = $('hBerlaku').value;
+  if(!confirm('Simpan harga baru untuk '+items.length+' jenis BBM'+(bw?', berlaku mulai '+bw.replace('T',' ')+'?':'?'))) return;
+  call('saveHargaBBM', [TOKEN, { items: items, berlaku: bw, ket: $('hKet').value }], function(r){
+    hargaAdmin = r; $('hKet').value = ''; renderBbmAdmin();
+    okMsg(r.saved+' harga disimpan'+(r.skipped?', '+r.skipped+' tidak berubah (dilewati)':'')+'. Supir langsung memakai harga baru pada transaksi berikutnya.');
+  });
+}
+
+function doMigrasi(){
+  call('runMigrasi', [TOKEN], function(r){
+    okMsg('Struktur database sudah sesuai (versi '+r.versi+'). Tipe mobil terisi otomatis: '+r.tipeMobilDiisi+' mobil.');
   });
 }
 
@@ -1211,7 +1479,7 @@ function renderLive(){
       n.tersedia++; rank=3; chip='<span class="st">'+esc(st||'Tersedia')+'</span>';
       body='<span class="muted">KM '+car.km.toLocaleString('id-ID')+'</span>';
     }
-    return {rank:rank, warn:warn, html:'<div class="lcar'+(warn?' warn':'')+'"><div class="top"><span><b>'+esc(car.plat)+'</b> <span class="muted">'+esc(car.nama)+'</span></span>'+chip+'</div>'+body+'</div>'};
+    return {rank:rank, warn:warn, html:'<div class="lcar'+(warn?' warn':'')+'"><div class="top"><span><b>'+esc(car.plat)+'</b> <span class="muted">'+esc(carNama(car))+'</span> '+tipeTag(car)+'</span>'+chip+'</div>'+body+'</div>'};
   });
   items.sort(function(a,b){ return a.rank-b.rank; });
   $('liveCars').innerHTML = items.length ? items.map(function(i){ return i.html; }).join('') : '<p class="muted">Belum ada data mobil.</p>';
@@ -1295,7 +1563,7 @@ function renderService(){
   renderReminders();
   var cls={Tersedia:'',Dipakai:'use',Service:'svc'};
   $('fleet').innerHTML = svData.cars.map(function(c){
-    return '<div class="row"><span><b>'+esc(c.plat)+'</b> · '+esc(c.nama)+'<br><span class="muted">KM '+c.km.toLocaleString('id-ID')+'</span></span><span class="st '+(cls[c.status]||'')+'">'+esc(c.status||'-')+'</span></div>';
+    return '<div class="row"><span><b>'+esc(c.plat)+'</b> · '+esc(carNama(c))+' '+tipeTag(c)+'<br><span class="muted">KM '+c.km.toLocaleString('id-ID')+'</span></span><span class="st '+(cls[c.status]||'')+'">'+esc(c.status||'-')+'</span></div>';
   }).join('') || '<p class="muted">Belum ada data mobil.</p>';
 
   var free = svData.cars.filter(function(c){ return c.status==='Tersedia'; });
@@ -1368,6 +1636,7 @@ if('serviceWorker' in navigator){
   window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
 }
 
+loadBbmLocal(); fillBbmSelect(); onBiayaJenis();
 idbOpen().then(function(){
   if(TOKEN) loadInit(); else show('vLogin');
 });

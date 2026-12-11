@@ -1,7 +1,7 @@
 /* Service worker sederhana: halaman utama tetap bisa dibuka saat sinyal buruk.
    Selalu coba jaringan dulu (dengan validasi ulang ke server, cache: 'no-cache') supaya file yang baru
    di-upload ke GitHub langsung terpakai tanpa menunggu cache browser/CDN kedaluwarsa. */
-var CACHE = 'mobil-shell-v2';   // naikkan angka ini hanya jika ingin membuang cache lama sekaligus
+var CACHE = 'mobil-shell-v3';   // naikkan angka ini hanya jika ingin membuang cache lama sekaligus
 var SHELL = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', function (e) {

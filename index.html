@@ -294,11 +294,11 @@
       <h2>2. Kondisi mobil sebelum jalan</h2>
       <label>KM di odometer</label><input id="sKm" type="number" inputmode="numeric">
       <label>Foto KM (odometer)</label>
-      <div class="photo" id="pKm"><span class="pick" onclick="this.nextElementSibling.click()">📷 Ambil foto KM</span><input type="file" accept="image/*" capture="environment"><img class="hide"></div>
+      <div class="photo" id="pKm"><span class="pick" onclick="this.nextElementSibling.click()">📷 Ambil foto KM</span><input type="file" accept="image/*"><img class="hide"></div>
       <label>Level bensin</label>
       <select id="sLevel"><option>Full</option><option>3/4</option><option>1/2</option><option>1/4</option><option>Hampir habis</option></select>
       <label>Foto indikator bensin</label>
-      <div class="photo" id="pBbm"><span class="pick" onclick="this.nextElementSibling.click()">📷 Ambil foto bensin</span><input type="file" accept="image/*" capture="environment"><img class="hide"></div>
+      <div class="photo" id="pBbm"><span class="pick" onclick="this.nextElementSibling.click()">📷 Ambil foto bensin</span><input type="file" accept="image/*"><img class="hide"></div>
     </div>
     <div class="card">
       <h2>3. Tujuan &amp; keperluan</h2>
@@ -328,9 +328,9 @@
       <h2>Sudah sampai?</h2>
       <label>KM di odometer sekarang</label><input id="eKm" type="number" inputmode="numeric">
       <label>Foto KM akhir</label>
-      <div class="photo" id="pKmEnd"><span class="pick" onclick="this.nextElementSibling.click()">📷 Ambil foto KM</span><input type="file" accept="image/*" capture="environment"><img class="hide"></div>
+      <div class="photo" id="pKmEnd"><span class="pick" onclick="this.nextElementSibling.click()">📷 Ambil foto KM</span><input type="file" accept="image/*"><img class="hide"></div>
       <label>Foto tujuan (opsional)</label>
-      <div class="photo" id="pTujuan"><span class="pick" onclick="this.nextElementSibling.click()">📷 Foto lokasi tujuan</span><input type="file" accept="image/*" capture="environment"><img class="hide"></div>
+      <div class="photo" id="pTujuan"><span class="pick" onclick="this.nextElementSibling.click()">📷 Foto lokasi tujuan</span><input type="file" accept="image/*"><img class="hide"></div>
       <label>Catatan (opsional)</label><textarea id="eCat" rows="2"></textarea>
       <button class="btn warn" onclick="doStop()">⏹ Stop Perjalanan</button>
     </div>
@@ -357,7 +357,7 @@
       </div>
       <label>Keterangan (opsional)</label><input id="bKet" placeholder="SPBU / gerbang tol">
       <label>Foto struk (opsional)</label>
-      <div class="photo" id="pStruk"><span class="pick" onclick="this.nextElementSibling.click()">📷 Foto struk</span><input type="file" accept="image/*" capture="environment"><img class="hide"></div>
+      <div class="photo" id="pStruk"><span class="pick" onclick="this.nextElementSibling.click()">📷 Foto struk</span><input type="file" accept="image/*"><img class="hide"></div>
       <button class="btn" onclick="doCost()">＋ Simpan Biaya</button>
       <p class="muted" style="margin-top:14px">Mobil masih berstatus "Dipakai" sampai Anda menekan Selesai.</p>
       <button class="btn warn" onclick="$('cReturn').classList.remove('hide'); this.classList.add('hide'); $('rKm').value=trip.kmAkhir;" id="btnReturn">➡ Lanjut ke Tujuan Berikutnya</button>
@@ -373,11 +373,11 @@
       <input id="rKeperluanKet" placeholder="Keterangan keperluan (wajib jika Lainnya)" style="margin-top:8px">
       <label>KM di odometer</label><input id="rKm" type="number" inputmode="numeric">
       <label>Foto KM (odometer)</label>
-      <div class="photo" id="pKmR"><span class="pick" onclick="this.nextElementSibling.click()">📷 Ambil foto KM</span><input type="file" accept="image/*" capture="environment"><img class="hide"></div>
+      <div class="photo" id="pKmR"><span class="pick" onclick="this.nextElementSibling.click()">📷 Ambil foto KM</span><input type="file" accept="image/*"><img class="hide"></div>
       <label>Level bensin</label>
       <select id="rLevel"><option>Full</option><option>3/4</option><option>1/2</option><option>1/4</option><option>Hampir habis</option></select>
       <label>Foto indikator bensin</label>
-      <div class="photo" id="pBbmR"><span class="pick" onclick="this.nextElementSibling.click()">📷 Ambil foto bensin</span><input type="file" accept="image/*" capture="environment"><img class="hide"></div>
+      <div class="photo" id="pBbmR"><span class="pick" onclick="this.nextElementSibling.click()">📷 Ambil foto bensin</span><input type="file" accept="image/*"><img class="hide"></div>
       <button class="btn" onclick="doReturn()">🚀 Mulai Perjalanan</button>
     </div>
   </section>
@@ -601,7 +601,7 @@
       <label>KM di odometer</label><input id="svKm" type="number" inputmode="numeric">
       <label>Keterangan (opsional)</label><textarea id="svKet" rows="2" placeholder="Keluhan atau pekerjaan yang diminta"></textarea>
       <label>Foto kondisi / odometer (opsional)</label>
-      <div class="photo" id="pSvMasuk"><span class="pick" onclick="this.nextElementSibling.click()">📷 Ambil foto</span><input type="file" accept="image/*" capture="environment"><img class="hide"></div>
+      <div class="photo" id="pSvMasuk"><span class="pick" onclick="this.nextElementSibling.click()">📷 Ambil foto</span><input type="file" accept="image/*"><img class="hide"></div>
       <button class="btn warn" onclick="doStartService()">🔧 Mulai Service</button>
     </div>
 
@@ -616,7 +616,7 @@
       <label>Biaya service (Rp)</label><input id="fBiaya" type="number" inputmode="numeric">
       <label>Catatan hasil service (opsional)</label><textarea id="fKet" rows="2"></textarea>
       <label>Foto nota (opsional)</label>
-      <div class="photo" id="pSvNota"><span class="pick" onclick="this.nextElementSibling.click()">📷 Foto nota</span><input type="file" accept="image/*" capture="environment"><img class="hide"></div>
+      <div class="photo" id="pSvNota"><span class="pick" onclick="this.nextElementSibling.click()">📷 Foto nota</span><input type="file" accept="image/*"><img class="hide"></div>
       <div class="two">
         <div><label>Service berikutnya (KM)</label><input id="fKmNext" type="number" inputmode="numeric"></div>
         <div><label>atau tanggal</label><input id="fTglNext" type="date"></div>

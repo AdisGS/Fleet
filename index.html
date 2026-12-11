@@ -2,9 +2,9 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pemakaian Mobil</title>
-<meta name="theme-color" content="#1f6feb">
+<meta name="theme-color" content="#14202e">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -13,170 +13,222 @@
 <meta name="apple-mobile-web-app-title" content="Mobil">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
-  :root { --maxw:520px; --bg:#f4f6fa; --card:#fff; --pri:#1f6feb; --ok:#1a9d55; --warn:#d97706; --err:#d33; --txt:#1b2333; --mut:#6b7587; --bd:#dfe4ec; }
+  /* ===== Token desain ===== */
+  :root {
+    --maxw:520px;
+    --bg:#eef1f5; --card:#fff; --ink:#14202e; --txt:#1a2432; --mut:#5d6b7e;
+    --bd:#dbe1ea; --bd2:#c3cddb;
+    --pri:#1a56c4; --pri-d:#12419a; --pri-l:#e8f0ff;
+    --ok:#17803f; --warn:#b45309; --err:#c62828;
+    --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+  }
   *, *::before, *::after { box-sizing:border-box; }
-  html, body { margin:0; padding:0; width:100%; max-width:100%; overflow-x:hidden; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--txt); -webkit-text-size-adjust:100%; }
+  html { overflow-x:hidden; -webkit-text-size-adjust:100%; scroll-padding-top:60px; }
+  body { margin:0; padding:0; width:100%; max-width:100%; overflow-x:clip; font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-variant-numeric:tabular-nums; background:var(--bg); color:var(--txt); }
   img, canvas { max-width:100%; }
+  :focus-visible { outline:3px solid #1a56c4aa; outline-offset:2px; }
 
-  header { background:var(--pri); color:#fff; padding:12px max(14px, calc((100% - var(--maxw)) / 2 + 12px)); display:flex; justify-content:space-between; align-items:center; gap:8px; width:100%; }
-  header h1 { font-size:16px; margin:0; line-height:1.2; word-break:break-word; }
-  header small { font-size:11px; opacity:.85; display:block; }
+  /* ===== Header & navigasi ===== */
+  header { background:var(--ink); color:#fff; padding:calc(10px + var(--safe-t)) max(14px, calc((100% - var(--maxw)) / 2 + 12px)) 10px; display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%; }
+  header h1 { font-size:16px; margin:0; line-height:1.2; font-weight:700; word-break:break-word; }
+  header small { font-size:12px; color:#b9c4d4; display:block; margin-top:1px; }
   .brand { display:flex; align-items:center; gap:10px; min-width:0; flex:1; }
   .brand > div { min-width:0; }
   .logo { height:36px; max-width:72px; object-fit:contain; background:#fff; border-radius:8px; padding:3px; flex-shrink:0; }
   .loginBrand { text-align:center; margin-bottom:6px; }
   .loginBrand img { max-height:76px; max-width:70%; object-fit:contain; }
-  .loginBrand h2 { margin:8px 0 0; font-size:18px; word-break:break-word; }
-  header button { background:transparent; border:1px solid #fff8; color:#fff; border-radius:8px; padding:6px 10px; font-size:13px; cursor:pointer; flex-shrink:0; }
+  .loginBrand h2 { margin:10px 0 0; font-size:19px; word-break:break-word; }
+  header button { background:transparent; border:1px solid #ffffff55; color:#fff; border-radius:8px; padding:7px 14px; min-height:36px; font-size:13px; font-weight:600; cursor:pointer; flex-shrink:0; }
+  header button:hover { background:#ffffff1a; }
 
-  main { width:100%; max-width:var(--maxw); margin:0 auto; padding:12px; }
-  .card { background:var(--card); border:1px solid var(--bd); border-radius:14px; padding:14px; margin-bottom:12px; width:100%; overflow:hidden; }
-  h2 { font-size:16px; margin:0 0 10px; line-height:1.3; }
-  label { display:block; font-size:13px; color:var(--mut); margin:10px 0 4px; }
-  input, select, textarea { width:100%; max-width:100%; min-width:0; padding:11px; font-size:16px; border:1px solid var(--bd); border-radius:10px; background:#fff; display:block; }
-  input[type=date] { min-width:0; -webkit-appearance:none; appearance:none; min-height:44px; }
-  button.btn { width:100%; padding:13px; font-size:15px; font-weight:600; border:0; border-radius:10px; color:#fff; background:var(--pri); margin-top:12px; cursor:pointer; }
-  button.ok { background:var(--ok); } button.warn { background:var(--warn); } button.ghost { background:#e8edf5; color:var(--txt); }
-  button.danger { background:#dc2626; color:#fff; }
-  button:disabled { opacity:.55; }
+  #nav { position:sticky; top:0; z-index:6; display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); background:#fff; border-bottom:1px solid var(--bd); box-shadow:0 1px 3px #14202e0f; width:100%; }
+  #nav button { min-height:46px; padding:11px 2px; font-size:12.5px; font-weight:600; border:0; background:transparent; color:var(--mut); border-bottom:3px solid transparent; cursor:pointer; text-align:center; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+  #nav button.on { color:var(--pri); border-bottom-color:var(--pri); }
+  body.super #navDash { order:-1; }   /* Super Admin: Dashboard jadi tab pertama */
 
-  .cars { display:grid; gap:8px; }
-  .car { border:2px solid var(--bd); border-radius:12px; padding:11px; cursor:pointer; }
-  .car.sel { border-color:var(--pri); background:#eef4ff; }
-  .car b { font-size:16px; } .car span { display:block; color:var(--mut); font-size:13px; }
+  main { width:100%; max-width:var(--maxw); margin:0 auto; padding:14px 12px 24px; }
 
-  .photo { border:2px dashed var(--bd); border-radius:12px; padding:10px; text-align:center; width:100%; }
+  /* ===== Kartu, form, tombol ===== */
+  .card { background:var(--card); border:1px solid var(--bd); border-radius:14px; padding:16px; margin-bottom:12px; width:100%; overflow:hidden; box-shadow:0 1px 2px #14202e0a; }
+  h2 { font-size:16px; font-weight:700; letter-spacing:-.005em; margin:0 0 10px; line-height:1.3; }
+  label { display:block; font-size:13px; font-weight:600; color:#425068; margin:14px 0 5px; }
+  input, select, textarea { width:100%; max-width:100%; min-width:0; min-height:46px; padding:11px 12px; font:inherit; font-size:16px; color:var(--txt); border:1.5px solid var(--bd2); border-radius:10px; background:#fff; display:block; transition:border-color .15s, box-shadow .15s; }
+  textarea { min-height:70px; }
+  input:focus, select:focus, textarea:focus { outline:0; border-color:var(--pri); box-shadow:0 0 0 3px #1a56c433; }
+  input::placeholder, textarea::placeholder { color:#8793a5; }
+  input[type=date], input[type=datetime-local] { min-width:0; -webkit-appearance:none; appearance:none; }
+  input[type=checkbox] { width:20px; min-height:20px; height:20px; padding:0; accent-color:var(--pri); flex:none; }
+
+  button.btn { width:100%; min-height:48px; padding:12px; font-size:15px; font-weight:700; border:0; border-radius:10px; color:#fff; background:var(--pri); margin-top:12px; cursor:pointer; transition:background .15s, transform .05s; }
+  button.btn:hover { background:var(--pri-d); }
+  button.btn:active { transform:translateY(1px); }
+  button.ok { background:var(--ok); } button.ok:hover { background:#116530; }
+  button.warn { background:var(--warn); } button.warn:hover { background:#92400e; }
+  button.ghost { background:#e6ebf2; color:var(--txt); } button.ghost:hover { background:#d9e0ea; }
+  button.danger { background:var(--err); color:#fff; } button.danger:hover { background:#a31f1f; }
+  button:disabled { opacity:.55; cursor:not-allowed; }
+
+  /* Plat nomor: identitas utama tiap mobil */
+  .plat { display:inline-block; font-size:.95em; font-weight:800; letter-spacing:.07em; line-height:1.3; padding:2px 8px; border-radius:5px; background:var(--ink); color:#fff; box-shadow:inset 0 0 0 1.5px #fff, 0 0 0 1px var(--ink); margin:1px 2px; white-space:nowrap; }
+
+  .cars { display:grid; gap:8px; grid-template-columns:minmax(0,1fr); }
+  .car { position:relative; border:1.5px solid var(--bd); border-radius:12px; padding:12px 44px 12px 12px; min-height:56px; cursor:pointer; background:#fff; transition:border-color .15s, background .15s; }
+  .car.sel { border-color:var(--pri); background:var(--pri-l); box-shadow:inset 0 0 0 1px var(--pri); }
+  .car.sel::after { content:'✓'; position:absolute; right:12px; top:12px; width:22px; height:22px; border-radius:50%; background:var(--pri); color:#fff; display:grid; place-items:center; font-size:13px; font-weight:700; }
+  .car .plat { font-size:15px; }
+  .car > span { display:block; color:var(--mut); font-size:13px; margin-top:4px; }
+
+  .photo { border:2px dashed var(--bd2); border-radius:12px; padding:8px; text-align:center; width:100%; background:#f8fafc; }
   .photo img { max-width:100%; max-height:240px; border-radius:8px; display:block; margin:8px auto 0; object-fit:contain; }
   .photo input { display:none; }
-  .photo .pick { color:var(--pri); font-weight:600; cursor:pointer; display:block; padding:6px; font-size:14px; }
+  .photo .pick { color:var(--pri); font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; min-height:48px; padding:6px; font-size:14px; border-radius:8px; }
+  .photo .pick:hover { background:var(--pri-l); }
 
-  .badge { display:inline-block; padding:3px 10px; border-radius:20px; font-size:12px; font-weight:600; color:#fff; background:var(--pri); }
+  .badge { display:inline-block; padding:3px 10px; border-radius:20px; font-size:12px; font-weight:700; color:#fff; background:var(--pri); vertical-align:2px; }
   .badge.wait { background:var(--warn); }
 
-  .row { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 0; border-bottom:1px solid var(--bd); font-size:14px; flex-wrap:wrap; }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 0; border-bottom:1px solid var(--bd); font-size:14px; flex-wrap:wrap; }
   .row:last-child { border-bottom:0; }
   .row > div:first-child, .row > span:first-child { min-width:0; flex:1; word-break:break-word; }
   .muted { color:var(--mut); font-size:12.5px; line-height:1.4; }
 
-  #syncbar { position:fixed; left:0; right:0; bottom:0; z-index:8; max-height:42vh; overflow-y:auto; background:#fff; border-top:1px solid var(--bd); box-shadow:0 -2px 8px #0002; width:100%; }
-  body.hasbar main { padding-bottom:140px; }
-  #syncbar .sb { padding:9px 14px; font-size:13px; border-bottom:1px solid var(--bd); }
-  #syncbar .sb.off { background:#fcebeb; color:#791f1f; }
-  #syncbar .sb.bad { background:#fff7e6; }
-  #syncbar button { font-size:13px; padding:5px 10px; margin:4px 4px 0 0; border:1px solid var(--bd); border-radius:8px; background:#fff; }
+  /* ===== Pesan & status ===== */
+  #syncbar { position:fixed; left:0; right:0; bottom:0; z-index:8; max-height:42vh; overflow-y:auto; background:#fff; border-top:1px solid var(--bd); box-shadow:0 -2px 10px #14202e22; width:100%; padding-bottom:var(--safe-b); }
+  body.hasbar main { padding-bottom:150px; }
+  #syncbar .sb { padding:10px 14px; font-size:13px; border-bottom:1px solid var(--bd); }
+  #syncbar .sb.off { background:#fdeaea; color:#7a1a1a; }
+  #syncbar .sb.bad { background:#fff6e5; }
+  #syncbar button { font-size:13px; font-weight:600; min-height:36px; padding:6px 12px; margin:6px 6px 0 0; border:1px solid var(--bd2); border-radius:8px; background:#fff; cursor:pointer; }
 
-  #banner { background:#faeeda; color:#633806; border:1px solid #efc98a; padding:10px; border-radius:10px; margin-bottom:12px; font-size:13px; }
-  #err { background:#fde8e8; color:#a11; padding:10px; border-radius:10px; margin-bottom:12px; display:none; font-size:14px; word-break:break-word; }
-  #okmsg { background:#e1f5ee; color:#085041; padding:10px; border-radius:10px; margin-bottom:12px; display:none; font-size:14px; word-break:break-word; }
-  #loading { position:fixed; inset:0; background:#fffc; display:none; align-items:center; justify-content:center; font-weight:600; z-index:9; }
+  #banner { background:#fff6e5; color:#633806; border:1px solid #efc98a; border-left:4px solid var(--warn); padding:10px 12px; border-radius:10px; margin-bottom:12px; font-size:13px; }
+  #err { background:#fdeaea; color:#8d1717; border-left:4px solid var(--err); padding:11px 12px; border-radius:10px; margin-bottom:12px; display:none; font-size:14px; font-weight:500; word-break:break-word; }
+  #okmsg { background:#e3f4ea; color:#0b4a28; border-left:4px solid var(--ok); padding:11px 12px; border-radius:10px; margin-bottom:12px; display:none; font-size:14px; font-weight:500; word-break:break-word; }
+  #loading { position:fixed; inset:0; background:#ffffffc7; -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px); display:none; align-items:center; justify-content:center; gap:12px; font-weight:600; z-index:9; }
+  #loading::before { content:''; width:22px; height:22px; border:3px solid #1a56c433; border-top-color:var(--pri); border-radius:50%; animation:spin .8s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
   .hide { display:none !important; }
 
   .two { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; width:100%; }
   .two > div { min-width:0; }
 
-  /* Navigation bar pas di layar HP tanpa perlu geser */
-  #nav { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); background:#fff; border-bottom:1px solid var(--bd); width:100%; }
-  #nav button { padding:11px 2px; font-size:12px; font-weight:600; border:0; background:transparent; color:var(--mut); border-bottom:3px solid transparent; cursor:pointer; text-align:center; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
-  #nav button.on { color:var(--pri); border-bottom-color:var(--pri); }
+  /* ===== Status & label kecil ===== */
+  .st { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11.5px; font-weight:700; background:#e3f4ea; color:#0b4a28; white-space:nowrap; }
+  .st.use { background:#e3edfb; color:#0c3b75; } .st.svc { background:#fdf0dc; color:#633806; }
+  .st.late { background:#fdeaea; color:#7a1a1a; } .st.soon { background:#fdf0dc; color:#633806; }
+  #navSvc .cnt { display:inline-block; min-width:16px; padding:1px 5px; margin-left:3px; border-radius:10px; background:var(--err); color:#fff; font-size:10px; }
+  .tipe { display:inline-block; padding:1px 8px; border-radius:20px; font-size:11px; font-weight:700; background:#eef1f6; color:#44506a; white-space:nowrap; }
+  .tipe.dir { background:#efe7fb; color:#4b2a86; }
 
-  .st { display:inline-block; padding:2px 8px; border-radius:20px; font-size:11.5px; font-weight:600; background:#e1f5ee; color:#085041; white-space:nowrap; }
-  .st.use { background:#e6f1fb; color:#0c447c; } .st.svc { background:#faeeda; color:#633806; }
-  .st.late { background:#fcebeb; color:#791f1f; } .st.soon { background:#faeeda; color:#633806; }
+  /* ===== Dashboard ===== */
+  .dhead { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .dhead > div { flex:1 1 150px; min-width:0; }
+  .dhead h2 { margin:0; font-size:18px; }
+  .dhead select { width:auto; min-width:176px; flex:0 1 220px; }
 
   .kpis { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; margin-bottom:12px; width:100%; }
-  .kpi { background:var(--card); border:1px solid var(--bd); border-radius:14px; padding:11px; min-width:0; }
-  .kpi span { display:block; font-size:12px; color:var(--mut); }
-  .kpi b { font-size:16px; display:block; margin-top:2px; word-break:break-word; }
+  .kpi { background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:12px 14px; min-width:0; }
+  .kpi span { display:block; font-size:12px; font-weight:600; color:var(--mut); }
+  .kpi b { font-size:19px; font-weight:700; display:block; margin-top:3px; word-break:break-word; }
+  .kpi.hero { grid-column:span 2; background:var(--ink); border-color:var(--ink); color:#fff; padding:16px; }
+  .kpi.hero span { color:#b9c4d4; }
+  .kpi.hero b { font-size:30px; letter-spacing:-.01em; margin-top:4px; }
+  .kpi.hero em { display:block; font-style:normal; font-size:12.5px; color:#b9c4d4; margin-top:2px; min-height:1.2em; }
 
-  .bars .br { display:flex; align-items:center; gap:6px; margin:6px 0; font-size:12px; width:100%; }
-  .bars .lb { width:68px; flex:none; color:var(--mut); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .bars .tr { flex:1; min-width:0; background:#eef1f6; border-radius:6px; height:14px; overflow:hidden; }
+  .bars .br { display:flex; align-items:center; gap:8px; margin:8px 0; font-size:12.5px; width:100%; }
+  .bars .lb { width:76px; flex:none; color:var(--mut); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .bars .tr { flex:1; min-width:0; background:#e9edf3; border-radius:6px; height:14px; overflow:hidden; }
   .bars .fl { height:100%; background:var(--pri); border-radius:6px; }
-  .bars .vl { width:72px; flex:none; text-align:right; font-size:11.5px; }
+  .bars .vl { width:76px; flex:none; text-align:right; font-size:12px; font-weight:600; }
 
-  /* Kartu ringkas pengganti tabel lebar di HP */
-  .mcard { border:1px solid var(--bd); border-radius:10px; padding:10px; margin-bottom:8px; font-size:13px; background:#fafbfd; word-break:break-word; }
+  .mcard { border:1px solid var(--bd); border-radius:10px; padding:10px 12px; margin-bottom:8px; font-size:13px; background:#fafbfd; word-break:break-word; }
   .mcard-top { display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px; }
   .mcard-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:4px 8px; font-size:12.5px; color:var(--mut); margin-top:4px; word-break:break-word; }
   .mcard-grid b { color:var(--txt); }
   .mcard a { color:var(--pri); }
 
-  /* Pembungkus tabel laporan yang terkendali di dalam card */
   .tbl-wrap { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--bd); border-radius:8px; }
   #rTable:not(.tbl-wrap) { border:0; }
   table.t { width:100%; border-collapse:collapse; font-size:12.5px; }
-  table.t th { text-align:left; font-weight:600; color:var(--mut); font-size:11.5px; padding:7px 6px; border-bottom:1px solid var(--bd); background:#f8fafc; white-space:nowrap; }
-  table.t td { padding:7px 6px; border-bottom:1px solid var(--bd); white-space:nowrap; }
+  table.t th { text-align:left; font-weight:700; color:var(--mut); font-size:11.5px; padding:8px 8px; border-bottom:1px solid var(--bd); background:#f6f8fb; white-space:nowrap; }
+  table.t td { padding:8px; border-bottom:1px solid var(--bd); white-space:nowrap; }
   table.t td.n, table.t th.n { text-align:right; }
 
-  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; background:#1a9d55; margin-right:6px; animation:pulse 1.6s infinite; }
-  .dot.off { background:#aaa; animation:none; }
-  @keyframes pulse { 0% { box-shadow:0 0 0 0 #1a9d5566; } 70% { box-shadow:0 0 0 8px #1a9d5500; } 100% { box-shadow:0 0 0 0 #1a9d5500; } }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; background:#17803f; margin-right:8px; animation:pulse 1.6s infinite; }
+  .dot.off { background:#9aa5b5; animation:none; }
+  @keyframes pulse { 0% { box-shadow:0 0 0 0 #17803f66; } 70% { box-shadow:0 0 0 8px #17803f00; } 100% { box-shadow:0 0 0 0 #17803f00; } }
 
-  .lcar { border:1px solid var(--bd); border-radius:12px; padding:10px; margin-bottom:8px; font-size:13.5px; word-break:break-word; }
-  .lcar.warn { border-color:#d97706; background:#fff7e6; }
-  .lcar .top { display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px; }
-  .lcar .dur { font-weight:600; }
-  .lcar .alert { color:#a85a00; font-size:12px; font-weight:600; }
-  .chips { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:10px; }
+  #liveCars { display:grid; gap:8px; grid-template-columns:minmax(0,1fr); }
+  .lcar { border:1px solid var(--bd); border-radius:12px; padding:11px 12px; font-size:13.5px; word-break:break-word; background:#fff; }
+  .lcar.warn { border-color:var(--warn); background:#fff9ee; }
+  .lcar .top { display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; }
+  .lcar .dur { font-weight:700; }
+  .lcar .alert { color:#92400e; font-size:12px; font-weight:700; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
 
-  #navSvc .cnt { display:inline-block; min-width:16px; padding:1px 5px; margin-left:3px; border-radius:10px; background:#d33; color:#fff; font-size:10px; }
-  .svrow { border:1px solid var(--bd); border-radius:10px; padding:10px; margin-bottom:8px; font-size:13.5px; word-break:break-word; }
-  .svrow button { width:100%; padding:9px 14px; font-size:14px; margin-top:8px; }
+  .svrow { border:1px solid var(--bd); border-radius:10px; padding:11px 12px; margin-bottom:8px; font-size:13.5px; word-break:break-word; }
+  .svrow button { width:100%; min-height:44px; padding:9px 14px; font-size:14px; margin-top:8px; }
 
-  .act { display:flex; align-items:center; gap:5px; flex-wrap:wrap; justify-content:flex-end; }
-  .act button { padding:5px 9px; font-size:12px; border-radius:7px; border:1px solid var(--bd); background:#fff; cursor:pointer; }
-  .act button.del { color:#b91c1c; border-color:#fecaca; background:#fef2f2; }
+  .act { display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+  .act button { min-height:36px; padding:6px 12px; font-size:13px; font-weight:600; border-radius:8px; border:1px solid var(--bd2); background:#fff; cursor:pointer; }
+  .act button:hover { background:#f3f6fb; }
+  .act button.del { color:#a31f1f; border-color:#f1b9b9; background:#fdf0f0; }
 
   .subtabs { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; margin-bottom:12px; width:100%; }
-  .subtabs button { padding:9px 4px; border-radius:10px; border:1px solid var(--bd); background:#fff; font-weight:600; font-size:12.5px; color:var(--mut); cursor:pointer; text-align:center; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .subtabs button { min-height:44px; padding:9px 4px; border-radius:10px; border:1px solid var(--bd); background:#fff; font-weight:600; font-size:12.5px; color:var(--mut); cursor:pointer; text-align:center; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .subtabs button.on { background:var(--pri); color:#fff; border-color:var(--pri); }
 
-  .logoPreviewBox { background:#f8fafc; border:1px solid var(--bd); border-radius:12px; padding:12px; text-align:center; margin-bottom:8px; }
+  .logoPreviewBox { background:#f6f8fb; border:1px solid var(--bd); border-radius:12px; padding:12px; text-align:center; margin-bottom:8px; }
   .logoPreviewBox img { max-height:85px; max-width:200px; object-fit:contain; }
 
-  /* Layar sangat kecil (< 360px): form 2 kolom otomatis jadi 1 kolom */
+  .chip { min-height:38px; padding:7px 14px; border-radius:20px; border:1px solid var(--bd2); background:#fff; font-size:13px; font-weight:600; color:var(--mut); cursor:pointer; }
+  .chip.on { background:var(--pri); border-color:var(--pri); color:#fff; }
+  .grp { font-size:13px; font-weight:700; color:var(--txt); margin:16px 0 6px; display:flex; align-items:center; gap:8px; }
+  .grp:first-child { margin-top:2px; }
+  .grp .n { font-weight:600; font-size:11.5px; color:var(--mut); }
+
+  /* ===== Form BBM: isi harga, liter otomatis ===== */
+  .literout { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-top:10px; padding:11px 14px; border-radius:10px; background:var(--pri-l); border:1px solid #c6d8fa; }
+  .literout span { font-size:13px; font-weight:600; color:var(--mut); }
+  .literout b { font-size:22px; font-weight:700; color:var(--pri-d); }
+  .bbminfo { font-size:12.5px; color:var(--mut); line-height:1.5; margin-top:8px; padding:9px 12px; background:#f4f8ff; border:1px solid #d7e4fb; border-radius:10px; }
+  .bbminfo b { color:var(--txt); }
+  .bbminfo.warnx { background:#fff6e5; border-color:#efc98a; color:#633806; }
+  .hrow { display:grid; grid-template-columns:minmax(0,1fr) 130px; gap:10px; align-items:center; padding:10px 0; border-bottom:1px solid var(--bd); font-size:14px; }
+  .hrow:last-child { border-bottom:0; }
+  .hrow input { padding:9px; }
+  .hist { max-height:420px; overflow-y:auto; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dot, #loading::before { animation:none; }
+    * { transition:none !important; }
+  }
+
+  /* Layar sangat kecil: form 2 kolom jadi 1 kolom */
   @media (max-width: 360px) {
     .two { grid-template-columns:minmax(0,1fr); }
     #nav button { font-size:11px; }
   }
+  @media (max-width:420px) { .subtabs button { font-size:11.5px; padding:9px 2px; } .hrow { grid-template-columns:minmax(0,1fr) 110px; } }
 
-  /* ===== Kelompok mobil (Operasional / Direksi) ===== */
-  .chip { padding:7px 12px; border-radius:20px; border:1px solid var(--bd); background:#fff; font-size:13px; font-weight:600; color:var(--mut); cursor:pointer; }
-  .chip.on { background:var(--pri); border-color:var(--pri); color:#fff; }
-  .grp { font-size:13px; font-weight:700; color:var(--txt); margin:14px 0 6px; display:flex; align-items:center; gap:8px; }
-  .grp:first-child { margin-top:2px; }
-  .grp .n { font-weight:600; font-size:11.5px; color:var(--mut); }
-  .cars { display:grid; gap:8px; grid-template-columns:minmax(0,1fr); }
-  .tipe { display:inline-block; padding:1px 8px; border-radius:20px; font-size:11px; font-weight:700; background:#eef1f6; color:#44506a; white-space:nowrap; }
-  .tipe.dir { background:#efe7fb; color:#4b2a86; }
-
-  /* ===== Form BBM & riwayat harga ===== */
-  .bbminfo { font-size:12.5px; color:var(--mut); line-height:1.45; margin-top:6px; padding:8px 10px; background:#f4f8ff; border:1px solid #d7e4fb; border-radius:10px; }
-  .bbminfo b { color:var(--txt); }
-  .bbminfo.warnx { background:#fff7e6; border-color:#efc98a; color:#633806; }
-  .hrow { display:grid; grid-template-columns:minmax(0,1fr) 130px; gap:10px; align-items:center; padding:9px 0; border-bottom:1px solid var(--bd); font-size:14px; }
-  .hrow:last-child { border-bottom:0; }
-  .hrow input { padding:9px; }
-  .hist { max-height:420px; overflow-y:auto; }
-  #bBbmWrap .two { grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); }
-
-  /* ===== Responsif: tablet & desktop ===== */
-  #vLogin { max-width:440px; margin:20px auto 12px; }
+  /* ===== Tablet & desktop ===== */
+  #vLogin { max-width:440px; margin:24px auto 12px; padding:22px; }
   @media (min-width:768px) {
     :root { --maxw:940px; }
-    main { padding:18px 16px 40px; }
+    main { padding:20px 16px 48px; }
     #nav { padding-inline:max(0px, calc((100% - var(--maxw)) / 2 + 4px)); }
     #nav button { font-size:14px; padding:14px 6px; }
     #nav button:hover { background:#f3f6fb; }
-    .card { padding:18px; border-radius:16px; }
+    .card { padding:20px; border-radius:16px; }
     h2 { font-size:17px; }
     .cars { grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); }
-    .kpis { grid-template-columns:repeat(4, minmax(0,1fr)); }
-    .kpi b { font-size:19px; }
+    .kpis { grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; }
+    .kpi b { font-size:22px; }
+    .kpi.hero b { font-size:34px; }
+    #liveCars { grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); }
+    #cLive > .btn { width:auto; min-width:200px; padding-inline:22px; }
     .subtabs { max-width:640px; }
-    .car:hover { border-color:#9db9ee; }
-    .bars .lb { width:96px; } .bars .vl { width:88px; }
+    .car:hover { border-color:#8fb0ea; }
+    .bars .lb { width:100px; } .bars .vl { width:92px; }
     #syncbar { left:50%; right:auto; transform:translateX(-50%); width:min(var(--maxw), 100%); border-radius:12px 12px 0 0; border:1px solid var(--bd); border-bottom:0; }
   }
   @media (min-width:1100px) { :root { --maxw:1180px; } }
@@ -186,7 +238,7 @@
       display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; align-items:start; }
     #vStart > .card, #vTrip > .card, #vService > .card, #vDash > .card, #vRep > .card, #vDash > .kpis { margin-bottom:0; }
     #vStart > .card:first-child, #vDash > .full, #vDash > .kpis { grid-column:1 / -1; }
-    #vTrip > .card:first-child { grid-column:1; grid-row:1 / span 3; position:sticky; top:12px; }
+    #vTrip > .card:first-child { grid-column:1; grid-row:1 / span 3; position:sticky; top:62px; }
     #vTrip > .card:not(:first-child) { grid-column:2; }
     #vRep > .card:first-child { grid-column:1; grid-row:1; }
     #vRep > .card:last-child { grid-column:2; grid-row:1; }
@@ -195,16 +247,15 @@
     #mPaneMobil:not(.hide), #mPaneUser:not(.hide), #mPaneBbm:not(.hide) {
       display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:14px; align-items:start; }
     #mPaneMobil > .card, #mPaneUser > .card, #mPaneBbm > .card { margin-bottom:0; }
-    #mPaneMobil > .card:first-child, #mPaneUser > .card:first-child, #mPaneBbm > .card:first-child { position:sticky; top:12px; }
+    #mPaneMobil > .card:first-child, #mPaneUser > .card:first-child, #mPaneBbm > .card:first-child { position:sticky; top:62px; }
     #mPaneBrand > .card { max-width:640px; }
   }
   @media (min-width:1280px) { .cars { grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); } }
-  @media (max-width:420px) { .subtabs button { font-size:11.5px; padding:9px 2px; } .hrow { grid-template-columns:minmax(0,1fr) 110px; } }
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><img id="hLogo" class="logo hide" alt=""><div><h1 id="hName">Pemakaian Mobil</h1><small>Pemakaian mobil</small></div></div>
+  <div class="brand"><img id="hLogo" class="logo hide" alt=""><div><h1 id="hName">Pemakaian Mobil</h1><small id="hSub">Pemakaian mobil</small></div></div>
   <button id="btnOut" class="hide" onclick="askLogout()">Keluar</button>
 </header>
 <div id="nav" class="hide">
@@ -216,8 +267,8 @@
 </div>
 <main>
   <div id="banner" class="hide">⚠ Mode darurat: Server utama sedang tidak bisa dihubungi. Data tersimpan di cadangan.</div>
-  <div id="err"></div>
-  <div id="okmsg"></div>
+  <div id="err" role="alert"></div>
+  <div id="okmsg" role="status"></div>
 
   <!-- LOGIN -->
   <section id="vLogin" class="card">
@@ -264,7 +315,7 @@
   <section id="vTrip" class="hide">
     <div class="card">
       <h2>Perjalanan <span id="tBadge" class="badge">Berjalan</span></h2>
-      <div class="row"><span>Mobil</span><b id="tPlat"></b></div>
+      <div class="row"><span>Mobil</span><b id="tPlat" class="plat"></b></div>
       <div class="row"><span>Tujuan</span><b id="tTujuan"></b></div>
       <div class="row"><span>Keperluan</span><b id="tKeperluan"></b></div>
       <div class="row"><span>Berangkat</span><b id="tBerangkat"></b></div>
@@ -291,14 +342,19 @@
       <label>Jenis biaya</label>
       <select id="bJenis" onchange="onBiayaJenis()"><option>Bensin</option><option>Tol</option><option>Parkir</option><option>Lainnya</option></select>
       <div id="bBbmWrap">
-        <div class="two">
-          <div><label>Jenis BBM</label><select id="bBbm" onchange="onBbmChange()"></select></div>
-          <div><label>Liter</label><input id="bLiter" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00" oninput="onLiterInput()"></div>
-        </div>
-        <div class="bbminfo" id="bBbmInfo"></div>
+        <label for="bBbm">Jenis BBM</label>
+        <select id="bBbm" onchange="onBbmChange()"></select>
       </div>
-      <label>Jumlah (Rp) <span class="muted" id="bJumlahHint"></span></label>
+      <label id="bJumlahLbl" for="bJumlah">Jumlah (Rp)</label>
       <input id="bJumlah" type="number" inputmode="numeric" oninput="onNominalInput()">
+      <div id="bLiterBox">
+        <div class="literout"><span>Liter (otomatis dari harga)</span><b id="bLiterOut">–</b></div>
+        <div class="bbminfo" id="bBbmInfo"></div>
+        <div id="bLiterManual" class="hide">
+          <label for="bLiter">Liter (isi manual sesuai struk)</label>
+          <input id="bLiter" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00" oninput="onLiterInput()">
+        </div>
+      </div>
       <label>Keterangan (opsional)</label><input id="bKet" placeholder="SPBU / gerbang tol">
       <label>Foto struk (opsional)</label>
       <div class="photo" id="pStruk"><span class="pick" onclick="this.nextElementSibling.click()">📷 Foto struk</span><input type="file" accept="image/*" capture="environment"><img class="hide"></div>
@@ -485,17 +541,13 @@
 
   <!-- DASHBOARD (admin kendaraan) -->
   <section id="vDash" class="hide">
-    <div class="card full" id="cLive">
-      <h2><span class="dot off" id="liveDot"></span>Status live</h2>
-      <p class="muted" id="liveTs" style="margin:0 0 8px">Memuat…</p>
-      <div id="liveCounts" class="chips"></div>
-      <div id="liveCars"></div>
-      <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="liveAuto" checked style="width:auto"> Perbarui otomatis (30 detik)</label>
-      <button class="btn ghost" style="margin-top:8px" onclick="loadLive(true)">↻ Segarkan sekarang</button>
-    </div>
-    <div class="card full">
-      <label style="margin-top:0">Periode</label>
-      <select id="dPeriode" onchange="loadDash()">
+    <div class="card full dhead">
+      <div>
+        <h2>Dashboard</h2>
+        <p class="muted" id="dRange" style="margin:2px 0 0"></p>
+        <p class="muted" id="dStatus" style="margin:2px 0 0"></p>
+      </div>
+      <select id="dPeriode" aria-label="Periode" onchange="loadDash()">
         <option value="bulan_ini">Bulan ini</option>
         <option value="bulan_lalu">Bulan lalu</option>
         <option value="7">7 hari terakhir</option>
@@ -504,13 +556,23 @@
         <option value="tahun_ini">Tahun ini</option>
         <option value="semua">Semua</option>
       </select>
-      <p class="muted" id="dRange" style="margin:6px 0 0"></p>
     </div>
     <div class="kpis">
+      <div class="kpi hero"><span>Total biaya</span><b id="kTotal">-</b><em id="kTotalSub"></em></div>
       <div class="kpi"><span>Perjalanan</span><b id="kTrips">-</b></div>
       <div class="kpi"><span>Jarak tempuh</span><b id="kKm">-</b></div>
       <div class="kpi"><span>Biaya perjalanan</span><b id="kBiaya">-</b></div>
       <div class="kpi"><span>Biaya service</span><b id="kSvc">-</b></div>
+      <div class="kpi"><span>Total BBM</span><b id="kLiter">-</b></div>
+      <div class="kpi"><span>Biaya per km</span><b id="kRpKm">-</b></div>
+    </div>
+    <div class="card full" id="cLive">
+      <h2><span class="dot off" id="liveDot"></span>Status live</h2>
+      <p class="muted" id="liveTs" style="margin:0 0 8px">Memuat…</p>
+      <div id="liveCounts" class="chips"></div>
+      <div id="liveCars"></div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="liveAuto" checked> Perbarui otomatis (30 detik)</label>
+      <button class="btn ghost" style="margin-top:8px" onclick="loadLive(true)">↻ Segarkan sekarang</button>
     </div>
     <div class="card"><h2 id="dSeriesTitle">Biaya per hari</h2><div id="dSeries"></div></div>
     <div class="card"><h2>Biaya per jenis</h2><div id="dJenis"></div></div>
@@ -586,6 +648,7 @@ var BBM_DEFAULT = [
 ].map(function(b){ b.harga = 0; b.berlaku = ''; return b; });
 var bbmList = BBM_DEFAULT.slice();
 var photos = {};
+var LANDING = true;   // true = pemuatan pertama setelah login / buka aplikasi (Super Admin diarahkan ke Dashboard)
 
 /* ====== PENGATURAN: isi dengan URL deployment Apps Script (berakhiran /exec) ====== */
 var API_URL = 'https://script.google.com/macros/s/AKfycbw7P-SsvC9V6-KvqbM8LCWPCPCHGqJoOe43C7-iQviHsZNep7W1qkawIsodDiQskpeg/exec';
@@ -613,8 +676,11 @@ function api(fn, args, timeoutMs){
 
 function $(id){ return document.getElementById(id); }
 var isAdmin = false;
+function roleLabel(r){ return r==='superadmin' ? 'Super Admin' : (r==='admin' ? 'Admin' : 'Supir'); }
 function show(id){
   refreshPill();
+  $('hSub').textContent = (id!=='vLogin' && NAMA) ? NAMA+' · '+roleLabel(MYROLE) : 'Pemakaian mobil';
+  document.body.classList.toggle('super', MYROLE==='superadmin' && id!=='vLogin');
   err(''); okMsg('');
   ['vLogin','vStart','vTrip','vService','vDash','vRep','vMaster'].forEach(function(v){ $(v).classList.toggle('hide', v!==id); });
   $('btnOut').classList.toggle('hide', id==='vLogin');
@@ -830,6 +896,7 @@ setInterval(function(){ syncNow(); }, 30000);
 /* ---------- foto & logo: kompres di browser ---------- */
 function setupPhoto(boxId, maxDim, isPng){
   var box=$(boxId), inp=box.querySelector('input'), img=box.querySelector('img');
+  var pk=box.querySelector('.pick'); if(pk){ pk.setAttribute('role','button'); pk.setAttribute('tabindex','0'); pk.setAttribute('data-kb','1'); }
   inp.addEventListener('change', function(){
     var f=inp.files[0]; if(!f) return;
     var rd=new FileReader();
@@ -855,14 +922,15 @@ setupPhoto('pBrandLogo', 260, false);
 /* ---------- login ---------- */
 function doLogin(){
   call('login',[$('lUser').value, $('lPin').value], function(r){
-    TOKEN=r.token; NAMA=r.nama; MYROLE=r.role||''; localStorage.setItem('trip_role',MYROLE); localStorage.setItem('trip_token',TOKEN); localStorage.setItem('trip_nama',NAMA); loadInit();
+    LANDING=true; TOKEN=r.token; NAMA=r.nama; MYROLE=r.role||''; localStorage.setItem('trip_role',MYROLE); localStorage.setItem('trip_token',TOKEN); localStorage.setItem('trip_nama',NAMA); loadInit();
   });
 }
-function logout(){ TOKEN=''; isAdmin=false; MYROLE=''; localStorage.removeItem('trip_token'); show('vLogin'); }
+function logout(){ TOKEN=''; isAdmin=false; MYROLE=''; LANDING=true; localStorage.removeItem('trip_token'); try{ clearDashCache(); }catch(e){} show('vLogin'); }
 
 /* ---------- muat data ---------- */
 function loadInit(){
   if(!TOKEN){ show('vLogin'); return; }
+  var landing = LANDING; LANDING = false;
   syncNow().then(function(){
     return qAll();
   }).then(function(all){
@@ -873,7 +941,13 @@ function loadInit(){
       trip=r.trip; cars=r.cars; MYROLE=r.role||''; localStorage.setItem('trip_role', MYROLE); isAdmin=isAdminRole(r.role); setRemindBadge(r.remind||0);
       if(r.bbm && r.bbm.length) setBbm(r.bbm);
       $('banner').classList.toggle('hide', !r.darurat);
-      if(trip){ renderTrip(); show('vTrip'); } else { renderCars(); show('vStart'); }
+      if(trip) renderTrip(); else renderCars();
+      if(landing && MYROLE==='superadmin'){            // halaman awal Super Admin = Dashboard
+        loadDash();
+        if(trip) okMsg('Perjalanan Anda masih berjalan. Buka tab Perjalanan untuk melanjutkan.');
+        return;
+      }
+      show(trip ? 'vTrip' : 'vStart');
     }, function(m){ if(isNetErr(m)){ useLocal(); return true; } });
   });
 }
@@ -899,7 +973,7 @@ function drawCars(){
     items.sort(function(a,b){ return String(a.c.plat).localeCompare(String(b.c.plat)); });
     html += '<div class="grp">'+(g==='Direksi'?'Mobil Direksi':'Mobil Operasional')+' <span class="n">'+items.length+' tersedia</span></div>';
     html += items.length ? '<div class="cars">'+items.map(function(o){
-      return '<div class="car'+(selCar && selCar.id===o.c.id?' sel':'')+'" data-i="'+o.i+'" onclick="pickCar('+o.i+')"><b>'+esc(o.c.plat)+'</b><span>'+esc(carNama(o.c))+' · KM terakhir '+o.c.km.toLocaleString('id-ID')+'</span></div>';
+      return '<div class="car'+(selCar && selCar.id===o.c.id?' sel':'')+'" data-i="'+o.i+'" role="button" tabindex="0" data-kb="1" onclick="pickCar('+o.i+')"><b class="plat">'+esc(o.c.plat)+'</b><span>'+esc(carNama(o.c))+' · KM terakhir '+o.c.km.toLocaleString('id-ID')+'</span></div>';
     }).join('')+'</div>' : '<p class="muted" style="margin:4px 0">Tidak ada mobil '+g.toLowerCase()+' yang tersedia.</p>';
   });
   $('cars').innerHTML = html;
@@ -972,7 +1046,7 @@ function doStop(){
   }).catch(function(){});
 }
 
-/* ---------- BBM: harga, liter & nominal saling sinkron ---------- */
+/* ---------- BBM: supir mengisi HARGA (Rp), liter dihitung otomatis ---------- */
 function setBbm(list){
   if(!list || !list.length) return;
   bbmList = list; fillBbmSelect();
@@ -986,7 +1060,7 @@ function fillBbmSelect(){
     return '<option value="'+esc(b.jenis)+'">'+esc(b.label)+(b.harga>0?' — '+rp(b.harga)+'/L':'')+'</option>';
   }).join('');
   if(keep) sel.value=keep;
-  updateBbmInfo();
+  onNominalInput();
 }
 function curBbm(){ var j=$('bBbm').value; return bbmList.filter(function(b){ return b.jenis===j; })[0] || null; }
 function curHarga(){ var b=curBbm(); return b ? (Number(b.harga)||0) : 0; }
@@ -994,61 +1068,55 @@ function r2(n){ return Math.round(n*100)/100; }
 function isBensin(){ return $('bJenis').value==='Bensin'; }
 
 function onBiayaJenis(){
-  $('bBbmWrap').classList.toggle('hide', !isBensin());
-  updateBbmInfo();
+  var b=isBensin();
+  $('bBbmWrap').classList.toggle('hide', !b);
+  $('bLiterBox').classList.toggle('hide', !b);
+  $('bJumlahLbl').textContent = b ? 'Harga bensin yang dibayar (Rp)' : 'Jumlah (Rp)';
+  onNominalInput();
 }
-function onBbmChange(){
-  var h=curHarga(), l=parseFloat($('bLiter').value), n=Number($('bJumlah').value);
-  if(h>0){
-    if(l>0) $('bJumlah').value=Math.round(l*h);          // liter sudah diisi -> nominal mengikuti
-    else if(n>0) $('bLiter').value=r2(n/h);              // nominal sudah diisi -> liter mengikuti
-  }
-  updateBbmInfo();
-}
-function onLiterInput(){
-  var h=curHarga(), l=parseFloat($('bLiter').value);
-  if(h>0 && l>0) $('bJumlah').value=Math.round(l*h);
-  updateBbmInfo();
-}
+function onBbmChange(){ onNominalInput(); }
+/* Harga diisi -> liter = harga / harga per liter. Jika harga BBM belum diinput admin, liter diisi manual. */
 function onNominalInput(){
   if(isBensin()){
-    var h=curHarga(), n=Number($('bJumlah').value);
-    if(h>0 && n>0) $('bLiter').value=r2(n/h);
+    var h=curHarga();
+    if(h>0){ var n=Number($('bJumlah').value); $('bLiter').value = n>0 ? r2(n/h) : ''; }
   }
   updateBbmInfo();
 }
+function onLiterInput(){ updateBbmInfo(); }
 function updateBbmInfo(){
-  var box=$('bBbmInfo'), b=curBbm(), h=curHarga();
-  var l=parseFloat($('bLiter').value), n=Number($('bJumlah').value);
-  $('bJumlahHint').textContent = (isBensin() && h>0) ? '(otomatis dari liter × harga, boleh disesuaikan dengan struk)' : '';
+  if(!isBensin()) return;
+  var box=$('bBbmInfo'), b=curBbm(), h=curHarga(), manual=false;
+  var n=Number($('bJumlah').value), l=parseFloat($('bLiter').value);
   box.classList.remove('warnx');
-  if(!b){ box.innerHTML='Pilih jenis BBM. Harga per liter akan terisi otomatis.'; return; }
-  if(!(h>0)){
-    box.classList.add('warnx');
-    box.innerHTML='Harga <b>'+esc(b.label)+'</b> belum diinput Admin. Isi liter dan jumlah sesuai struk.';
-    return;
+  if(!b){
+    box.innerHTML='Pilih jenis BBM, lalu isi harga yang dibayar. Liter dihitung otomatis.';
+  } else if(!(h>0)){
+    manual=true; box.classList.add('warnx');
+    box.innerHTML='Harga <b>'+esc(b.label)+'</b> belum diinput Admin, jadi liter belum bisa dihitung otomatis. Isi liter sesuai struk.';
+  } else {
+    var t='Harga per liter <b>'+rp(h)+'</b>'+(b.berlaku?' <span class="muted">(berlaku sejak '+esc(String(b.berlaku).slice(0,10))+')</span>':'');
+    if(n>0 && l>0) t+='<br>'+rp(n)+' ÷ '+rp(h)+' = <b>'+l.toLocaleString('id-ID')+' liter</b>';
+    box.innerHTML=t;
   }
-  var t='Harga per liter: <b>'+rp(h)+'</b>'+(b.berlaku?' <span class="muted">(berlaku sejak '+esc(String(b.berlaku).slice(0,10))+')</span>':'');
-  if(l>0){
-    var hit=Math.round(l*h);
-    t+='<br>'+l.toLocaleString('id-ID')+' L × '+rp(h)+' = <b>'+rp(hit)+'</b>';
-    if(n>0 && n!==hit){ box.classList.add('warnx'); t+='<br>Selisih dengan jumlah di struk: <b>'+rp(n-hit)+'</b>. Jumlah yang Anda isi yang disimpan, pastikan sesuai struk.'; }
-  }
-  box.innerHTML=t;
+  $('bLiterManual').classList.toggle('hide', !manual);
+  document.querySelector('#bLiterBox .literout').classList.toggle('hide', manual);
+  $('bLiterOut').textContent = (!manual && l>0) ? l.toLocaleString('id-ID')+' L' : '–';
 }
-function resetBbmForm(){ $('bLiter').value=''; updateBbmInfo(); }
+function resetBbmForm(){ $('bLiter').value=''; onNominalInput(); }
 
 function doCost(){
-  if(!$('bJumlah').value) return err('Isi jumlah biaya.');
+  if(!$('bJumlah').value) return err(isBensin() ? 'Isi harga bensin yang dibayar.' : 'Isi jumlah biaya.');
   var j=Number($('bJumlah').value);
   if(!(j>0)) return err('Jumlah biaya harus lebih dari 0.');
   var d={biayaId:genId('B'), jenis:$('bJenis').value, jumlah:j, keterangan:$('bKet').value, foto:photos.pStruk||'', waktu:nowWib()};
   var liter=0;
   if(isBensin()){
     if(!$('bBbm').value) return err('Pilih jenis BBM yang diisi.');
-    liter=r2(parseFloat($('bLiter').value));
-    if(!(liter>0)) return err('Isi jumlah liter sesuai struk.');
-    d.jenisBbm=$('bBbm').value; d.liter=liter; d.harga=curHarga();
+    var h=curHarga();
+    liter = h>0 ? r2(j/h) : r2(parseFloat($('bLiter').value));
+    if(!(liter>0)) return err(h>0 ? 'Harga terlalu kecil untuk dihitung menjadi liter.' : 'Isi jumlah liter sesuai struk.');
+    d.jenisBbm=$('bBbm').value; d.liter=liter; d.harga=h; d.hitungLiter=(h>0);
   }
   enqueue('cost', trip.id, d).then(function(){
     trip.costs=(trip.costs||[]).concat([{jenis:d.jenis, jumlah:j, ket:d.keterangan, waktu:d.waktu, jenisBbm:d.jenisBbm||'', liter:liter, harga:d.harga||0}]);
@@ -1110,7 +1178,7 @@ function renderMaster(){
   $('listMobil').innerHTML = masterData.cars.length ? masterData.cars.map(function(c, i){
     var canDel = c.status === 'Tersedia';
     return '<div class="row">'
-      + '<div><b>'+esc(c.plat)+'</b> · '+esc(carNama(c))+' '+tipeTag(c)+'<br><span class="muted">KM '+c.km.toLocaleString('id-ID')+'</span></div>'
+      + '<div><b class="plat">'+esc(c.plat)+'</b> · '+esc(carNama(c))+' '+tipeTag(c)+'<br><span class="muted">KM '+c.km.toLocaleString('id-ID')+'</span></div>'
       + '<div class="act">'
       + '<span class="st '+(cls[c.status]||'')+'">'+esc(c.status)+'</span>'
       + '<button onclick="editMobil('+i+')">Edit</button>'
@@ -1479,7 +1547,7 @@ function renderLive(){
       n.tersedia++; rank=3; chip='<span class="st">'+esc(st||'Tersedia')+'</span>';
       body='<span class="muted">KM '+car.km.toLocaleString('id-ID')+'</span>';
     }
-    return {rank:rank, warn:warn, html:'<div class="lcar'+(warn?' warn':'')+'"><div class="top"><span><b>'+esc(car.plat)+'</b> <span class="muted">'+esc(carNama(car))+'</span> '+tipeTag(car)+'</span>'+chip+'</div>'+body+'</div>'};
+    return {rank:rank, warn:warn, html:'<div class="lcar'+(warn?' warn':'')+'"><div class="top"><span><b class="plat">'+esc(car.plat)+'</b> <span class="muted">'+esc(carNama(car))+'</span> '+tipeTag(car)+'</span>'+chip+'</div>'+body+'</div>'};
   });
   items.sort(function(a,b){ return a.rank-b.rank; });
   $('liveCars').innerHTML = items.length ? items.map(function(i){ return i.html; }).join('') : '<p class="muted">Belum ada data mobil.</p>';
@@ -1497,8 +1565,52 @@ setInterval(function(){
 document.addEventListener('visibilitychange', function(){ if(!document.hidden && TOKEN && dashVisible() && $('liveAuto').checked) loadLive(); });
 
 /* ---------- dashboard (admin) ---------- */
+/* Data terakhir disimpan di HP: dashboard langsung tampil, lalu diperbarui di belakang layar (tanpa layar "Memproses"). */
+var dashCache = {};
+function dashKey(p){ return 'trip_dash_'+p; }
+function readDashCache(p){
+  if(dashCache[p] && dashCache[p].nama===NAMA) return dashCache[p];
+  try {
+    var o=JSON.parse(localStorage.getItem(dashKey(p))||'null');
+    if(o && o.nama===NAMA && o.d){ dashCache[p]=o; return o; }
+  } catch(e){}
+  return null;
+}
+function writeDashCache(p, d){
+  var o={nama:NAMA, ts:Date.now(), d:d}; dashCache[p]=o;
+  try { localStorage.setItem(dashKey(p), JSON.stringify(o)); } catch(e){}
+}
+function clearDashCache(){
+  dashCache={};
+  try { Object.keys(localStorage).filter(function(k){ return k.indexOf('trip_dash_')===0; }).forEach(function(k){ localStorage.removeItem(k); }); } catch(e){}
+}
+function setDashStatus(m){ $('dStatus').textContent = m||''; }
+function clockOf(ts){ return new Date(ts).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}); }
+function resetDash(){
+  ['kTotal','kTrips','kKm','kBiaya','kSvc','kLiter','kRpKm'].forEach(function(id){ $(id).textContent='–'; });
+  $('kTotalSub').textContent=''; $('dRange').textContent='';
+  ['dSeries','dJenis','dMobil','dSupir'].forEach(function(id){ $(id).innerHTML='<p class="muted">Memuat…</p>'; });
+}
+
 function loadDash(){
-  call('getDashboard',[TOKEN, $('dPeriode').value], function(d){ renderDash(d); show('vDash'); loadLive(); });
+  if(!TOKEN){ show('vLogin'); return; }
+  var p=$('dPeriode').value, cached=readDashCache(p);
+  show('vDash');
+  if(cached){ renderDash(cached.d); setDashStatus('Data '+clockOf(cached.ts)+', memperbarui…'); }
+  else { resetDash(); setDashStatus('Memuat data…'); }
+  loadLive();
+  if(!navigator.onLine){ setDashStatus(cached ? 'Offline. Menampilkan data tersimpan '+clockOf(cached.ts)+'.' : ''); if(!cached) err('Tidak ada koneksi internet. Dashboard butuh koneksi.'); return; }
+  api('getDashboard',[TOKEN, p]).then(function(d){
+    writeDashCache(p, d);
+    if($('dPeriode').value!==p) return;            // periode sudah diganti, abaikan hasil lama
+    renderDash(d); setDashStatus('Diperbarui '+clockOf(Date.now())+'.');
+  }, function(e){
+    var m=(e && e.message || String(e)).replace(/^Error:\s*/,'');
+    if(/Sesi habis/.test(m)){ logout(); err(m); return; }
+    if($('dPeriode').value!==p) return;
+    if(cached){ setDashStatus('Gagal memperbarui. Menampilkan data '+clockOf(cached.ts)+'.'); }
+    else { setDashStatus(''); err(isNetErr(m) ? 'Dashboard tidak bisa dimuat. Periksa koneksi lalu coba lagi.' : m); }
+  });
 }
 
 function bars(items, fmt){
@@ -1510,20 +1622,34 @@ function bars(items, fmt){
 }
 function rpS(n){ n=Number(n||0); return n>=1e6 ? 'Rp '+(n/1e6).toFixed(1).replace('.',',')+' jt' : n>=1e3 ? 'Rp '+Math.round(n/1e3).toLocaleString('id-ID')+' rb' : 'Rp '+n; }
 
+var BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+function serLabel(l){
+  var m=String(l).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(m) return m[3]+'/'+m[2];
+  m=String(l).match(/^(\d{4})-(\d{2})$/);
+  if(m) return BLN[Number(m[2])-1]+' '+m[1].slice(2);
+  return l;
+}
+
 function renderDash(d){
   $('dRange').textContent = d.range ? d.range.from+' s/d '+d.range.to : 'Seluruh data';
+  var total = Number(d.kpi.biaya||0) + Number(d.kpi.service||0);
+  $('kTotal').textContent = rp(total);
+  $('kTotalSub').textContent = d.kpi.trips ? 'Rata-rata '+rp(Math.round(total/d.kpi.trips))+' per perjalanan' : 'Belum ada perjalanan pada periode ini';
   $('kTrips').textContent = d.kpi.trips.toLocaleString('id-ID');
   $('kKm').textContent = Math.round(d.kpi.km).toLocaleString('id-ID')+' km';
   $('kBiaya').textContent = rp(d.kpi.biaya);
   $('kSvc').textContent = rp(d.kpi.service);
+  $('kLiter').textContent = Number(d.kpi.liter||0).toLocaleString('id-ID')+' L';
+  $('kRpKm').textContent = d.kpi.rpPerKm ? rp(d.kpi.rpPerKm)+'/km' : '-';
 
   $('dSeriesTitle').textContent = d.byMonth ? 'Biaya per bulan' : 'Biaya per hari';
-  $('dSeries').innerHTML = bars(d.series.filter(function(s){ return s.biaya>0; }).map(function(s){ return {label:s.label, value:s.biaya}; }), rpS);
+  $('dSeries').innerHTML = bars(d.series.filter(function(s){ return s.biaya>0; }).map(function(s){ return {label:serLabel(s.label), value:s.biaya}; }), rpS);
   $('dJenis').innerHTML = bars(d.byJenis, rpS);
 
   $('dMobil').innerHTML = d.perMobil.length ? d.perMobil.map(function(m){
     var rpKm = m.km ? rp(Math.round(m.biaya/m.km))+'/km' : '-';
-    return '<div class="mcard"><div class="mcard-top"><b>'+esc(m.plat)+'</b><span class="muted">'+m.trips+' trip · '+Math.round(m.km).toLocaleString('id-ID')+' km</span></div>'
+    return '<div class="mcard"><div class="mcard-top"><b class="plat">'+esc(m.plat)+'</b><span class="muted">'+m.trips+' trip · '+Math.round(m.km).toLocaleString('id-ID')+' km</span></div>'
       +'<div class="mcard-grid"><div>Biaya Trip: <b>'+rpS(m.biaya)+'</b></div><div>Service: <b>'+rpS(m.service)+'</b></div><div>Efisiensi: <b>'+rpKm+'</b></div></div></div>';
   }).join('') : '<p class="muted">Belum ada data.</p>';
 
@@ -1554,7 +1680,7 @@ function renderReminders(){
     var info=[];
     if(r.kmNext){ info.push(r.sisaKm<=0 ? 'lewat '+Math.abs(r.sisaKm).toLocaleString('id-ID')+' km dari jadwal (KM '+r.kmNext.toLocaleString('id-ID')+')' : r.sisaKm.toLocaleString('id-ID')+' km lagi (KM '+r.kmNext.toLocaleString('id-ID')+')'); }
     if(r.tglNext && r.sisaHari!==null){ info.push(r.sisaHari<0 ? 'lewat '+Math.abs(r.sisaHari)+' hari ('+r.tglNext+')' : (r.sisaHari===0 ? 'hari ini' : r.sisaHari+' hari lagi')+' ('+r.tglNext+')'); }
-    return '<div class="row"><span><b>'+esc(r.plat)+'</b> · '+esc(r.nama)+'<br><span class="muted">'+esc(info.join(' · '))+'</span></span>'
+    return '<div class="row"><span><b class="plat">'+esc(r.plat)+'</b> · '+esc(r.nama)+'<br><span class="muted">'+esc(info.join(' · '))+'</span></span>'
       +'<span class="st '+(r.lewat?'late':'soon')+'">'+(r.lewat?'Terlambat':'Segera')+'</span></div>';
   }).join('');
 }
@@ -1563,7 +1689,7 @@ function renderService(){
   renderReminders();
   var cls={Tersedia:'',Dipakai:'use',Service:'svc'};
   $('fleet').innerHTML = svData.cars.map(function(c){
-    return '<div class="row"><span><b>'+esc(c.plat)+'</b> · '+esc(carNama(c))+' '+tipeTag(c)+'<br><span class="muted">KM '+c.km.toLocaleString('id-ID')+'</span></span><span class="st '+(cls[c.status]||'')+'">'+esc(c.status||'-')+'</span></div>';
+    return '<div class="row"><span><b class="plat">'+esc(c.plat)+'</b> · '+esc(carNama(c))+' '+tipeTag(c)+'<br><span class="muted">KM '+c.km.toLocaleString('id-ID')+'</span></span><span class="st '+(cls[c.status]||'')+'">'+esc(c.status||'-')+'</span></div>';
   }).join('') || '<p class="muted">Belum ada data mobil.</p>';
 
   var free = svData.cars.filter(function(c){ return c.status==='Tersedia'; });
@@ -1573,13 +1699,13 @@ function renderService(){
   $('svMobil').onchange=function(){ var o=this.options[this.selectedIndex]; if(o) $('svKm').value=o.getAttribute('data-km')||''; };
 
   $('svOpen').innerHTML = svData.open.length ? svData.open.map(function(s,i){
-    return '<div class="svrow"><b>'+esc(s.plat)+'</b> · '+esc(s.jenis)+'<br><span class="muted">'+esc(s.bengkel)+' · masuk '+esc(s.masuk)+' · KM '+s.km.toLocaleString('id-ID')+'</span>'
+    return '<div class="svrow"><b class="plat">'+esc(s.plat)+'</b> · '+esc(s.jenis)+'<br><span class="muted">'+esc(s.bengkel)+' · masuk '+esc(s.masuk)+' · KM '+s.km.toLocaleString('id-ID')+'</span>'
       +(s.ket?'<br>'+esc(s.ket):'')+'<button class="btn" onclick="openFinishService('+i+')">Selesaikan</button></div>';
   }).join('') : '<p class="muted">Tidak ada mobil yang sedang service.</p>';
 
   $('svHist').innerHTML = svData.history.length ? svData.history.map(function(s){
     var nxt=[]; if(s.kmNext) nxt.push('KM '+Number(s.kmNext).toLocaleString('id-ID')); if(s.tglNext) nxt.push(s.tglNext);
-    return '<div class="svrow"><b>'+esc(s.plat)+'</b> · '+esc(s.jenis)+' · '+rp(s.biaya)+'<br><span class="muted">'+esc(s.bengkel)+' · '+esc(s.masuk)+' → '+esc(s.selesai)+'</span>'
+    return '<div class="svrow"><b class="plat">'+esc(s.plat)+'</b> · '+esc(s.jenis)+' · '+rp(s.biaya)+'<br><span class="muted">'+esc(s.bengkel)+' · '+esc(s.masuk)+' → '+esc(s.selesai)+'</span>'
       +(nxt.length?'<br><span class="muted">Berikutnya: '+esc(nxt.join(' / '))+'</span>':'')+'</div>';
   }).join('') : '<p class="muted">Belum ada riwayat.</p>';
 }
@@ -1635,6 +1761,15 @@ if(!isStandalone && /iphone|ipad|ipod/i.test(navigator.userAgent)) $('iosHint').
 if('serviceWorker' in navigator){
   window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
 }
+
+/* aksesibilitas: hubungkan label ke input, tombol "pilih foto"/kartu mobil bisa dengan keyboard */
+Array.prototype.forEach.call(document.querySelectorAll('label'), function(l){
+  var n=l.nextElementSibling;
+  if(!l.htmlFor && n && /^(INPUT|SELECT|TEXTAREA)$/.test(n.tagName) && n.id) l.htmlFor=n.id;
+});
+document.addEventListener('keydown', function(e){
+  if((e.key==='Enter' || e.key===' ') && e.target && e.target.getAttribute && e.target.getAttribute('data-kb')){ e.preventDefault(); e.target.click(); }
+});
 
 loadBbmLocal(); fillBbmSelect(); onBiayaJenis();
 idbOpen().then(function(){
